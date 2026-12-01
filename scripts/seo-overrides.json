@@ -388,7 +388,21 @@
     },
     "services/animation.html": {
       "title": "تحريك ثلاثي الأبعاد وأفلام معمارية | Graphics House",
-      "hiddenH1": "التحريك ثلاثي الأبعاد والأفلام السينمائية"
+      "hiddenH1": "التحريك ثلاثي الأبعاد والأفلام السينمائية",
+      "inserts": [
+        {
+          "anchor": "</head>",
+          "position": "before",
+          "unless": "gh-svc-deep.css",
+          "html": "<link rel=\"stylesheet\" href=\"../assets/gh-svc-deep.css\">\n"
+        },
+        {
+          "anchor": "<!-- CTA 1 -->",
+          "position": "before",
+          "unless": "cgi-film-cost-saudi.html",
+          "html": "<section class=\"gh-svc-deep\" aria-labelledby=\"gh-cgi-cost\">\n <div class=\"gh-svc-deep-inner\">\n <h2 id=\"gh-cgi-cost\">كم تكلفة فيلم CGI المعماري؟</h2>\n <p>السعر يتحدد بمدة الفيلم وعدد لقطاته، وحجم المشروع وتفاصيله والسياق المحيط، ثم بالصوت والنسخ واللغات وجولات المراجعة. شرحنا كل عامل وأنواع الأفلام وكيف تقارن العروض في دليل <a href=\"../insights/articles/cgi-film-cost-saudi.html\">تكلفة فيلم CGI المعماري في السعودية</a>.</p>\n </div>\n</section>\n\n"
+        }
+      ]
     },
     "services/cinematic-cgi.html": {
       "title": "أفلام CGI سينمائية للمشاريع العقارية | Graphics House",
@@ -596,6 +610,12 @@
           "position": "before",
           "unless": "articles/scale-model-cost-saudi.html",
           "html": "<article class=\"gh-ins-card\" data-gh-article-cat=\"إرشادات\">\n <a href=\"articles/scale-model-cost-saudi.html\" class=\"gh-ins-card-link\">\n <figure class=\"gh-ins-card-media\"><img src=\"../assets/projects/maquettes/anan-eskan-maquette-01.jpeg\" alt=\"كم تكلفة المجسم المعماري في السعودية؟\" loading=\"lazy\"></figure>\n <div class=\"gh-ins-card-body\">\n <div class=\"gh-ins-card-meta\">\n <span class=\"gh-ins-cat\">إرشادات</span>\n <span class=\"gh-ins-read-time\">7 دقائق</span>\n </div>\n <h3>كم تكلفة المجسم المعماري في السعودية؟ ما الذي يحدد السعر فعلاً</h3>\n <p class=\"gh-ins-card-excerpt\">المقياس والمواد والإضاءة والتفاعل والنقل، وأنواع المجسمات، وكيف تطلب عرض سعر دقيق.</p>\n <span class=\"gh-ins-read-more\">اقرأ المزيد <span class=\"material-symbols-outlined\" style=\"font-size:14px\">arrow_back</span></span>\n </div>\n </a>\n</article>\n"
+        },
+        {
+          "anchor": "<article class=\"gh-ins-card\" data-gh-article-cat=\"إرشادات\">\\s*<a href=\"articles/scale-model-cost-saudi\\.html\"",
+          "position": "before",
+          "unless": "articles/cgi-film-cost-saudi.html",
+          "html": "<article class=\"gh-ins-card\" data-gh-article-cat=\"إرشادات\">\n <a href=\"articles/cgi-film-cost-saudi.html\" class=\"gh-ins-card-link\">\n <figure class=\"gh-ins-card-media\"><img src=\"../assets/projects/animation/rafal-pavilions.jpg\" alt=\"كم تكلفة فيلم CGI معماري في السعودية؟\" loading=\"lazy\"></figure>\n <div class=\"gh-ins-card-body\">\n <div class=\"gh-ins-card-meta\">\n <span class=\"gh-ins-cat\">إرشادات</span>\n <span class=\"gh-ins-read-time\">7 دقائق</span>\n </div>\n <h3>كم تكلفة فيلم CGI معماري في السعودية؟ ما الذي يحدد السعر فعلاً</h3>\n <p class=\"gh-ins-card-excerpt\">المدة واللقطات والتفاصيل والسياق والصوت والنسخ، وكيف تقرأ العرض وتطلب سعراً دقيقاً.</p>\n <span class=\"gh-ins-read-more\">اقرأ المزيد <span class=\"material-symbols-outlined\" style=\"font-size:14px\">arrow_back</span></span>\n </div>\n </a>\n</article>\n"
         }
       ]
     },
