@@ -1,4 +1,4 @@
-import { handleChatMessage, getSystemContext } from './gh-chat-knowledge.js';
+import { handleChatMessage } from './gh-chat-knowledge.js';
 
 /**
  * Cloudflare Worker — form proxy + mailing list subscriptions.
@@ -638,97 +638,15 @@ async function handleForm(body, env, cors, request) {
   return json(data, ok ? 200 : 502, cors);
 }
 
-function appendConnectCta(reply, lang) {
-  const isAr = lang === 'ar';
-  const cta = isAr
-    ? '<br><br><a href="#" data-gh-chat-action="open-form">📝 نموذج استفسار</a> · <a href="#" data-gh-chat-action="whatsapp">💬 واتساب</a> · <a href="#" data-gh-chat-action="lead-capture">📞 اترك رقمك</a>'
-    : '<br><br><a href="#" data-gh-chat-action="open-form">📝 Enquiry form</a> · <a href="#" data-gh-chat-action="whatsapp">💬 WhatsApp</a> · <a href="#" data-gh-chat-action="lead-capture">📞 Leave your number</a>';
-  if (/data-gh-chat-action/.test(reply || '')) return reply;
-  return String(reply || '') + cta;
-}
-
 async function handleChat(body, env, cors) {
+  // Replies come only from the local knowledge base (no external model).
   const result = handleChatMessage(body || {});
-
-  const skipAi =
-    !body.message ||
-    body.message === '__init__' ||
-    result.intent === 'human' ||
-    result.intent === 'whatsapp' ||
-    result.intent === 'packages' ||
-    result.intent === 'session' ||
-    result.intent === 'quote' ||
-    result.intent === 'launch' ||
-    result.intent === 'welcome' ||
-    result.intent === 'greeting' ||
-    String(result.intent || '').startsWith('project_') ||
-    (result.bestScore || 0) >= 2.5;
-
-  // AI only for ambiguous / fallback free-text — keep structured KB answers intact
-  if (env.OPENROUTER_API_KEY && !skipAi && (result.intent === 'fallback' || (result.bestScore || 0) < 2.5)) {
-    try {
-      const aiReply = await callOpenRouterChat(body, env);
-      if (aiReply) {
-        const lang = body.lang === 'ar' ? 'ar' : 'en';
-        return json(
-          {
-            success: true,
-            reply: appendConnectCta(aiReply.replace(/\u2014/g, ',').replace(/\u2013/g, '-'), lang),
-            intent: result.intent || 'fallback',
-            quickReplies: result.quickReplies,
-            askLead: true,
-            openWhatsApp: false,
-            source: 'ai',
-          },
-          200,
-          cors
-        );
-      }
-    } catch (e) {
-      console.error('OpenRouter chat error', e);
-    }
-  }
-
   if (!result.success) {
     return json(result, 400, cors);
   }
   return json(result, 200, cors);
 }
 
-async function callOpenRouterChat(body, env) {
-  const lang = body.lang === 'ar' ? 'ar' : 'en';
-  const system = getSystemContext(lang);
-
-  const messages = [{ role: 'system', content: system }];
-  (body.history || []).slice(-6).forEach((m) => {
-    messages.push({
-      role: m.role === 'user' ? 'user' : 'assistant',
-      content: String(m.text || '').replace(/<[^>]+>/g, ' '),
-    });
-  });
-  messages.push({ role: 'user', content: String(body.message) });
-
-  const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${env.OPENROUTER_API_KEY}`,
-      'Content-Type': 'application/json',
-      'HTTP-Referer': 'https://3dgraphicshouse.com',
-      'X-Title': 'Graphics House Assistant',
-    },
-    body: JSON.stringify({
-      model: env.OPENROUTER_CHAT_MODEL || 'deepseek/deepseek-chat',
-      messages,
-      max_tokens: 320,
-      temperature: 0.35,
-    }),
-  });
-
-  if (!res.ok) return null;
-  const data = await res.json();
-  const text = data?.choices?.[0]?.message?.content;
-  return text ? String(text).trim() : null;
-}
 
 export default {
   async fetch(request, env) {
