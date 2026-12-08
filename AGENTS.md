@@ -1,4 +1,4 @@
-# Hermes — Graphics House (beestoon-live)
+# Graphics House (beestoon-live)
 
 This repo is **Software** execution for [Graphics House](https://3dgraphicshouse.com).
 
@@ -7,15 +7,12 @@ This repo is **Software** execution for [Graphics House](https://3dgraphicshouse
 - **No keys, tokens or settings for external AI models in this repository**: no OpenRouter, DeepSeek, GLM, Kimi, OpenAI, NVIDIA, Grok or any other provider outside Claude. This covers code, Worker config (`wrangler.toml`, secrets docs), `.env` files, examples, scripts and docs.
 - Site code and the Worker must not call an external model. The chat assistant answers from the local knowledge base only.
 - Group and client data must not leave the Claude ecosystem. If a task needs a model, it runs in Claude, never through another provider.
-- This rule overrides anything in `docs/operations/*` that describes OpenRouter or other external models.
+- This rule overrides anything in `docs/_archive/operations-hermes-cancelled/*` (cancelled Hermes + OpenRouter setup).
 
-## Operations (departments, routing, models)
+## Operations
 
-Read `docs/operations/README.md` first.
-
-- Routing: `docs/operations/routing-table.md`
-- Models / budget: `docs/operations/model-policy.md`
-- Global Hermes persona: `docs/operations/gh-system-prompt.txt` (also `~/.hermes/SOUL.md`)
+- `docs/operations/README.md`: deploy, analytics and marketing ownership docs.
+- The former Hermes + OpenRouter setup (departments, routing, model policy, `~/.hermes/SOUL.md` persona) is **cancelled** and archived in `docs/_archive/operations-hermes-cancelled/`. Do not apply it.
 
 ## Software rules
 

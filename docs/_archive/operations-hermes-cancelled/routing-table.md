@@ -1,3 +1,5 @@
+> **ملغى (2026-12-08): يخالف سياسة النماذج.** مؤرشف للمرجع فقط، لا يُطبَّق. انظر `docs/_archive/operations-hermes-cancelled/README.md` و`AGENTS.md`.
+
 # جدول التوجيه — مهمة → قسم → نموذج → Cursor؟
 
 | نوع المهمة | Lead | مساعد | نموذج (typical) | Cursor |
