@@ -281,7 +281,7 @@
     slot.innerHTML =
       '<form class="gh-chat-lead-form" novalidate>' +
       '<p class="gh-chat-lead-title">' +
-      (isAr ? 'اترك رقمك وسنعاود الاتصال خلال يوم عمل' : 'Leave your number — we reply within one business day') +
+      (isAr ? 'اترك رقمك وسنعاود الاتصال خلال 24 ساعة' : 'Leave your number — we reply within 24 hours') +
       '</p>' +
       '<label class="gh-sr-only" for="ghChatLeadName">' +
       (isAr ? 'الاسم' : 'Name') +
@@ -418,8 +418,8 @@
           hideLeadForm();
           appendMessage(
             isAr
-              ? 'شكراً لك. استلمنا رقمك وسيتواصل معك الفريق خلال يوم عمل.'
-              : 'Thank you. We received your number and the team will call within one business day.',
+              ? 'شكراً لك. استلمنا رقمك وسيتواصل معك الفريق خلال 24 ساعة.'
+              : 'Thank you. We received your number and the team will call within 24 hours.',
             false
           );
           return;
