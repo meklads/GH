@@ -125,7 +125,7 @@
   var RESULTS = isEn ? {
     growth: {
       title: 'PropMotion™ (Bees Motion)',
-      desc: 'Best fit for marketing preparation, campaign activation and lead generation: delivered by Bees Motion, our sister company in Tasami Group.',
+      desc: 'Best fit for marketing preparation, campaign activation and lead generation: delivered by Bees Motion, the marketing arm of Graphics House.',
       href: 'https://beesmotion.com/propmotion/?lang=en'
     },
     project: {
@@ -141,7 +141,7 @@
   } : {
     growth: {
       title: 'PropMotion™ (Bees Motion)',
-      desc: 'الأنسب لتجهيز التسويق وتفعيل الحملات وتوليد الاستفسارات: تنفذه Bees Motion، شركتنا الشقيقة في مجموعة تسامي.',
+      desc: 'الأنسب لتجهيز التسويق وتفعيل الحملات وتوليد الاستفسارات: تنفذه Bees Motion، الذراع التسويقي لـGraphics House.',
       href: 'https://beesmotion.com/propmotion/?lang=ar'
     },
     project: {
