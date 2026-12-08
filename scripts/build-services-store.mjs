@@ -27,6 +27,7 @@ const T = {
     h1: 'من التصور المعماري والأفلام السينمائية إلى <u>التجارب التفاعلية</u> والخدمات العملية للأعمال.',
     sub: 'الخدمات الكبرى لإطلاق مشروعك، وخدمات سريعة بنطاق واضح، من فريق Graphics House.',
     explore: 'استكشف خدماتنا', discuss: 'ناقش مشروعك', quickLink: 'خدمات سريعة لأعمالك',
+    digital: 'تبحث عن القوالب والدورات ومكتبة المواد؟ <a href="digital-products.html" data-cta="digital-products">المنتجات الرقمية</a>',
     heroAlt: 'نسيم الحرم في مكة المكرمة: منظور جوي CGI للمشروع', heroCap: 'من أعمالنا: نسيم الحرم، الراجحي · مكة المكرمة',
     idxLabel: 'أقسام الصفحة',
     majorK: 'الخدمات الكبرى', majorH: 'أربع خدمات لإطلاق مشروعك', majorP: 'نطاق كل مشروع يختلف، لذلك يصلك عرض سعر بعد فهم مشروعك.',
@@ -53,6 +54,7 @@ const T = {
     h1: 'Visual Experiences. <u>Business Solutions.</u>',
     sub: 'Major services to launch your project, and quick services with a clear scope, from the Graphics House team.',
     explore: 'Explore our services', discuss: 'Discuss your project', quickLink: 'Quick services for your business',
+    digital: '',
     heroAlt: 'Naseem Al Haram in Makkah: CGI aerial view of the project', heroCap: 'Our work: Naseem Al Haram, Al Rajhi · Makkah',
     idxLabel: 'On this page',
     majorK: 'Major services', majorH: 'Four services to launch your project', majorP: 'Every project has its own scope, so you receive a quote once we understand yours.',
@@ -116,7 +118,8 @@ function render(L) {
       ? `<a class="ss-btn ss-btn--line ss-btn--sm" href="${esc(s.pdf)}" download data-cta="quick-pdf-${s.id}">${t.pdf}</a>`
       : `<a class="ss-btn ss-btn--line ss-btn--sm" hidden data-pdf-slot="${s.id}">${t.pdf}</a>`;
     return `
-      <article class="ss-qcard rv" id="q-${s.id}">
+      <article class="ss-qcard rv" id="q-${s.id}">${s.image ? `
+        <figure class="ss-qcard__img">${img(s.image, L, { sizes: '(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw' })}<figcaption>${esc(s.image.caption[L])}</figcaption></figure>` : ''}
         <div class="ss-qcard__top"><span class="ss-qcard__num">${String(i + 1).padStart(2, '0')}</span><span class="ss-qcard__name">${esc(s.name[L])}</span></div>
         <h3>${esc(s.title[L])}</h3>
         <ul>${s.outputs[L].map((o) => `<li><span class="ss-dot" aria-hidden="true"></span>${esc(o)}</li>`).join('')}</ul>
@@ -222,7 +225,7 @@ ${renderPartial(en ? 'header-en.html' : 'header-ar.html', 0, en)}
       <header class="ss-sec__head"><p class="ss-k">${t.quickK}</p><h2 id="ss-quick-h">${t.quickH}</h2><p>${t.quickP}</p></header>
       <div class="ss-qgrid">${quickHtml}
       </div>
-      <div class="ss-qfoot"><p>${t.foot1}</p><p>${t.foot2}</p></div>
+      <div class="ss-qfoot"><p>${t.foot1}</p><p>${t.foot2}</p>${t.digital ? `<p class="ss-digital">${t.digital}</p>` : ''}</div>
     </div>
   </section>
 

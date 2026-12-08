@@ -133,3 +133,8 @@ html[lang="en"] .ss-dlg{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .js .ss .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .ss .rv{opacity:1;transform:none;transition:none}}
 .ss-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* quick-card thumbnail (real work only; architecture not cropped) */
+.ss-qcard__img{margin:-4px -4px 14px;border-radius:12px;overflow:hidden;background:#f3efe7;border:1px solid rgba(0,0,0,.06)}
+.ss-qcard__img img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#f3efe7}
+.ss-qcard__img figcaption{font-size:.78rem;color:#6b6b6b;padding:6px 10px}
