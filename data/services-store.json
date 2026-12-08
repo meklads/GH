@@ -1,0 +1,190 @@
+{
+  "_note": "Single source for the services store cards (shop.html / shop-en.html). Prices only from the 2026-12-04 brief. price_mode: from | quote. Set visible:false to hide a card, price_mode:quote to hide a price. pdf stays null until approved files exist (button stays hidden). Render: node scripts/build-services-store.mjs",
+  "currency": { "ar": "ر.س", "en": "SAR" },
+  "services": [
+    {
+      "id": "maquettes",
+      "section": "major",
+      "order": 1,
+      "visible": true,
+      "name": { "ar": "المجسمات الذكية", "en": "Smart maquettes" },
+      "desc": {
+        "ar": "مجسمات معمارية بإضاءة وشاشات تحكم تشرح المشروع في صالة البيع وأمام المستثمرين.",
+        "en": "Architectural maquettes with lighting and control screens that explain the project in the sales gallery and to investors."
+      },
+      "href": { "ar": "services/maquettes.html", "en": "services/maquettes-en.html" },
+      "image": {
+        "src": "assets/lp-exh-v2/mwl-maquette2-1200.webp",
+        "src2x": "assets/lp-exh-v2/mwl-maquette2-2400.webp",
+        "w": 1200, "h": 900,
+        "alt": { "ar": "المجسم الذكي للملتقى الرمضاني لرابطة العالم الإسلامي", "en": "The smart maquette for the Muslim World League Ramadan Forum" },
+        "caption": { "ar": "الملتقى الرمضاني لرابطة العالم الإسلامي · جدة", "en": "Muslim World League Ramadan Forum · Jeddah" }
+      }
+    },
+    {
+      "id": "cinematic-cgi",
+      "section": "major",
+      "order": 2,
+      "visible": true,
+      "name": { "ar": "أفلام CGI سينمائية", "en": "Cinematic CGI films" },
+      "desc": {
+        "ar": "أفلام إطلاق ولقطات CGI لمشروعك قبل اكتماله، تُعرض في صالة البيع والموقع وأمام المستثمرين.",
+        "en": "Launch films and CGI shots of your project before completion, for the sales gallery, the website and investors."
+      },
+      "href": { "ar": "services/cinematic-cgi.html", "en": "services/cinematic-cgi-en.html" },
+      "image": {
+        "src": "assets/lp-v3/albayan-01-1200.webp",
+        "src2x": "assets/lp-v3/albayan-01-2400.webp",
+        "w": 1200, "h": 675,
+        "alt": { "ar": "جامعة البيان: منظور جوي CGI للحرم الجامعي", "en": "Al-Bayan University: CGI aerial view of the campus" },
+        "caption": { "ar": "جامعة البيان · منظور جوي CGI", "en": "Al-Bayan University · CGI aerial" }
+      }
+    },
+    {
+      "id": "interactive",
+      "section": "major",
+      "order": 3,
+      "visible": true,
+      "name": { "ar": "العروض التفاعلية", "en": "Interactive experiences" },
+      "desc": {
+        "ar": "شاشات لمس وجولات تفاعلية يتحكم بها الزائر بنفسه، مرتبطة بالمجسم أو بمحتوى المشروع.",
+        "en": "Touchscreens and interactive tours the visitor drives, linked to the maquette or the project content."
+      },
+      "href": { "ar": "services/interactive-experiences.html", "en": "services/interactive-experiences-en.html" },
+      "image": {
+        "src": "assets/lp-exh-v2/mwl-screen-maquette-1200.webp",
+        "src2x": "assets/lp-exh-v2/mwl-screen-maquette-2400.webp",
+        "w": 1200, "h": 675,
+        "alt": { "ar": "زائر يتحكم في المجسم من شاشة اللمس وخلفه شاشة ميثاق مكة المكرمة", "en": "A visitor drives the maquette from the touch screen, with the Makkah Charter screen behind" },
+        "caption": { "ar": "ميثاق مكة المكرمة · رابطة العالم الإسلامي", "en": "Makkah Charter · Muslim World League" }
+      }
+    },
+    {
+      "id": "galleries",
+      "section": "major",
+      "order": 4,
+      "visible": true,
+      "name": { "ar": "تصميم المساحات وصالات البيع والنماذج البيعية", "en": "Sales galleries, spaces and show units" },
+      "desc": {
+        "ar": "تصميم وتنفيذ صالات البيع ومعارض المطورين والنماذج البيعية، من الفكرة إلى التركيب والتسليم.",
+        "en": "Design and delivery of sales galleries, developer exhibitions and show units, from concept to installation and handover."
+      },
+      "href": { "ar": "services/galleries.html", "en": "services/galleries-en.html" },
+      "image": {
+        "src": "assets/services-store/anan-eskan-gallery-800.webp",
+        "src2x": "assets/services-store/anan-eskan-gallery-1600.webp",
+        "w": 1600, "h": 900,
+        "alt": { "ar": "صالة بيع مشروع عنان إسكان مع مجسم المشروع", "en": "Anan Eskan sales gallery with the project maquette" },
+        "caption": { "ar": "صالة بيع · عنان إسكان", "en": "Sales gallery · Anan Eskan" }
+      }
+    },
+    {
+      "id": "archviz-stills",
+      "section": "quick",
+      "order": 1,
+      "visible": true,
+      "name": { "ar": "صور معمارية وعقارية", "en": "Architectural & real estate images" },
+      "title": { "ar": "ثلاث صور تعرض مشروعك قبل اكتماله", "en": "Three images that show your project before it is built" },
+      "outputs": {
+        "ar": ["3 صور بزاويتين للاختيار", "جولتا تعديل", "ملفات JPG عالية الدقة", "من ملفات 3D أو مخططات تقدمها"],
+        "en": ["3 images, 2 angles to choose from", "Two revision rounds", "High-resolution JPG files", "Built from your 3D files or drawings"]
+      },
+      "duration": { "ar": "7–10 أيام عمل", "en": "7–10 working days" },
+      "price_mode": "from",
+      "price": 4500,
+      "note": { "ar": "لا يشمل النمذجة الكاملة من الصفر.", "en": "Does not include full modelling from scratch." },
+      "attribution": false,
+      "pdf": null
+    },
+    {
+      "id": "project-presentation",
+      "section": "quick",
+      "order": 2,
+      "visible": true,
+      "name": { "ar": "عرض تقديمي لمشروع عقاري", "en": "Real estate project presentation" },
+      "title": { "ar": "عرض واحد يشرح مشروعك للمشترين والمستثمرين", "en": "One deck that explains your project to buyers and investors" },
+      "outputs": {
+        "ar": ["12–15 شريحة", "ملف PDF وPowerPoint", "جولتا تعديل"],
+        "en": ["12–15 slides", "PDF and PowerPoint files", "Two revision rounds"]
+      },
+      "duration": { "ar": "7–10 أيام عمل", "en": "7–10 working days" },
+      "price_mode": "from",
+      "price": 3000,
+      "note": { "ar": "لا يشمل دراسات الجدوى.", "en": "Does not include feasibility studies." },
+      "attribution": false,
+      "pdf": null
+    },
+    {
+      "id": "company-profile",
+      "section": "quick",
+      "order": 3,
+      "visible": true,
+      "name": { "ar": "ملف تعريفي للشركات", "en": "Company profile" },
+      "title": { "ar": "ملف يقدّم شركتك بوضوح", "en": "A profile that presents your company clearly" },
+      "outputs": {
+        "ar": ["10–12 صفحة", "ملف PDF ونسخة قابلة للتعديل", "جولتا تعديل"],
+        "en": ["10–12 pages", "PDF plus an editable version", "Two revision rounds"]
+      },
+      "duration": { "ar": "7–10 أيام عمل", "en": "7–10 working days" },
+      "price_mode": "from",
+      "price": 3500,
+      "note": { "ar": "يُبنى من مشاريعكم وبياناتكم الفعلية فقط.", "en": "Built only from your actual projects and credentials." },
+      "attribution": false,
+      "pdf": null
+    },
+    {
+      "id": "social-content",
+      "section": "quick",
+      "order": 4,
+      "visible": true,
+      "name": { "ar": "محتوى شهري لمنصات التواصل", "en": "Monthly social media content" },
+      "title": { "ar": "محتوى منتظم لحسابات مشروعك أو شركتك", "en": "Regular content for your project or company accounts" },
+      "outputs": {
+        "ar": ["خطة محتوى شهرية", "تصميم المنشورات وإنتاجها", "نطاق يُحدد حسب المنصات وعدد المنشورات"],
+        "en": ["A monthly content plan", "Post design and production", "Scope set by platforms and post count"]
+      },
+      "duration": null,
+      "price_mode": "quote",
+      "price": null,
+      "note": null,
+      "attribution": true,
+      "pdf": null
+    },
+    {
+      "id": "lead-campaigns",
+      "section": "quick",
+      "order": 5,
+      "visible": true,
+      "name": { "ar": "حملات توليد الاستفسارات (30 يومًا)", "en": "Lead generation campaigns (30 days)" },
+      "title": { "ar": "حملة 30 يومًا لجلب استفسارات لمشروعك", "en": "A 30-day campaign to bring enquiries to your project" },
+      "outputs": {
+        "ar": ["إعداد الحملة وموادها الإعلانية", "تشغيل لمدة 30 يومًا", "تقرير بالنتائج في نهاية المدة"],
+        "en": ["Campaign setup and ad creatives", "Runs for 30 days", "Results report at the end"]
+      },
+      "duration": null,
+      "price_mode": "quote",
+      "price": null,
+      "note": { "ar": "الإنفاق الإعلاني على العميل، ولا ضمان لعدد استفسارات.", "en": "Ad spend is paid by the client; no number of enquiries is guaranteed." },
+      "attribution": true,
+      "pdf": null
+    },
+    {
+      "id": "outsourced-sales",
+      "section": "quick",
+      "order": 6,
+      "visible": true,
+      "name": { "ar": "تطوير المبيعات الخارجي (تجربة 30 يومًا)", "en": "Outsourced sales development (30-day trial)" },
+      "title": { "ar": "فريق يتابع استفساراتك ويطوّر فرص البيع", "en": "A team that follows up your enquiries and develops sales opportunities" },
+      "outputs": {
+        "ar": ["تجربة لمدة 30 يومًا", "متابعة الاستفسارات والعملاء المحتملين", "تقرير دوري بالنشاط"],
+        "en": ["A 30-day trial", "Follow-up of enquiries and prospects", "Regular activity report"]
+      },
+      "duration": null,
+      "price_mode": "quote",
+      "price": null,
+      "note": null,
+      "attribution": true,
+      "pdf": null
+    }
+  ]
+}
