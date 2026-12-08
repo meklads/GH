@@ -113,17 +113,17 @@ window.GH_DIRECT = {
       whoTitle: 'اختيار الباقة المناسبة',
       nextTitle: 'خطوات ما بعد الطلب',
       nextSteps: [
-        { title: 'مراجعة خلال يوم عمل', body: 'نراجع اختيارك ونطاق المشروع.' },
+        { title: 'مراجعة خلال 24 ساعة', body: 'نراجع اختيارك ونطاق المشروع.' },
         { title: 'تأكيد السعر والنطاق', body: 'رقم واضح قبل أي التزام — بعد مراجعة المخطط والجدول.' },
         { title: 'خطة التسليم', body: 'مراحل التنفيذ وموعد التسليم المتوقع.' },
       ],
       nextStepsPublic: [
-        { title: 'مراجعة خلال يوم عمل', body: 'نراجع اختيارك ونطاق المشروع.' },
+        { title: 'مراجعة خلال 24 ساعة', body: 'نراجع اختيارك ونطاق المشروع.' },
         { title: 'عرض سعر بعد الاجتماع', body: 'نؤكد النطاق والسعر النهائي بعد فهم المخطط والجدول.' },
         { title: 'خطة التسليم', body: 'مراحل التنفيذ وموعد التسليم المتوقع.' },
       ],
       closeTitle: 'جاهزون لبدء التأكيد',
-      closeLead: 'اختر باقة أعلاه، أو تواصل معنا عبر واتساب. نرد خلال يوم عمل واحد.',
+      closeLead: 'اختر باقة أعلاه، أو تواصل معنا عبر واتساب. نرد خلال 24 ساعة.',
       closeCtaPkg: 'عرض الباقات',
       closeCtaWa: 'تواصل عبر واتساب',
       fitLabel: 'مناسبة لك إذا',
@@ -191,7 +191,7 @@ window.GH_DIRECT = {
       close: 'إغلاق',
       placeholder: '[PLACEHOLDER] عيّنة للمعاينة — يُستبدل بأصل حقيقي',
       formTitle: 'طلب تأكيد الباقة',
-      formLead: 'نراجع اختيارك ونؤكّد نطاق العمل والسعر خلال يوم عمل واحد.',
+      formLead: 'نراجع اختيارك ونؤكّد نطاق العمل والسعر خلال 24 ساعة.',
       name: 'الاسم الكامل',
       phone: 'الجوال / واتساب',
       email: 'البريد الإلكتروني',
@@ -212,12 +212,12 @@ window.GH_DIRECT = {
       meetingCtaForm: 'طلب ترشيح',
       meetingWaText: 'مرحباً، أرغب في ترشيح باقة مناسبة لمشروعي من GH Direct.',
       meetingFormTitle: 'طلب ترشيح الباقة',
-      meetingFormLead: 'نراجع متطلباتكم ونقترح الباقة خلال يوم عمل واحد — دون التزام.',
+      meetingFormLead: 'نراجع متطلباتكم ونقترح الباقة خلال 24 ساعة — دون التزام.',
       faqTitle: 'الأسئلة الشائعة',
       faq: [
         {
           q: 'ماذا يعني «يبدأ من»؟',
-          a: 'رقم دخول معلن لنطاق الباقة كما هو مكتوب. السعر النهائي يُثبَّت بعد مراجعة المخطط والجدول والمتطلبات — خلال يوم عمل عادة.',
+          a: 'رقم دخول معلن لنطاق الباقة كما هو مكتوب. السعر النهائي يُثبَّت بعد مراجعة المخطط والجدول والمتطلبات — خلال 24 ساعة عادة.',
         },
         {
           q: 'هل الأسعار نهائية؟',
@@ -241,7 +241,7 @@ window.GH_DIRECT = {
         },
         {
           q: 'ماذا يحدث بعد إرسال الطلب؟',
-          a: 'نراجع الاختيار خلال يوم عمل، نؤكّد النطاق والسعر، ثم نضع خطة التسليم.',
+          a: 'نراجع الاختيار خلال 24 ساعة، نؤكّد النطاق والسعر، ثم نضع خطة التسليم.',
         },
         {
           q: 'كم جولة مراجعة مشمولة؟',
@@ -275,7 +275,7 @@ window.GH_DIRECT = {
       faqPublic: [
         {
           q: 'كيف يُحدَّد السعر؟',
-          a: 'بعد اختيار الباقة أو البنود نراجع المخطط والجدول والمتطلبات، ثم نؤكد عرض السعر خلال يوم عمل عادة.',
+          a: 'بعد اختيار الباقة أو البنود نراجع المخطط والجدول والمتطلبات، ثم نؤكد عرض السعر خلال 24 ساعة عادة.',
         },
         {
           q: 'هل يتوفّر دفع إلكتروني؟',
@@ -295,7 +295,7 @@ window.GH_DIRECT = {
         },
         {
           q: 'ماذا يحدث بعد إرسال الطلب؟',
-          a: 'نراجع الاختيار خلال يوم عمل، نؤكّد النطاق والسعر، ثم نضع خطة التسليم.',
+          a: 'نراجع الاختيار خلال 24 ساعة، نؤكّد النطاق والسعر، ثم نضع خطة التسليم.',
         },
         {
           q: 'كم جولة مراجعة مشمولة؟',
@@ -379,17 +379,17 @@ window.GH_DIRECT = {
       proofCases: 'Case studies',
       nextTitle: 'After you submit',
       nextSteps: [
-        { title: 'Review within one business day', body: 'We review your selection and project scope.' },
+        { title: 'Review within 24 hours', body: 'We review your selection and project scope.' },
         { title: 'Confirm price and scope', body: 'A clear figure before any commitment — after drawings and timeline review.' },
         { title: 'Delivery plan', body: 'Execution phases and expected handoff.' },
       ],
       nextStepsPublic: [
-        { title: 'Review within one business day', body: 'We review your selection and project scope.' },
+        { title: 'Review within 24 hours', body: 'We review your selection and project scope.' },
         { title: 'Quote after the meeting', body: 'We confirm scope and final pricing once we understand drawings and timeline.' },
         { title: 'Delivery plan', body: 'Execution phases and expected handoff.' },
       ],
       closeTitle: 'Ready to confirm',
-      closeLead: 'Select a package above, or contact us on WhatsApp. We reply within one business day.',
+      closeLead: 'Select a package above, or contact us on WhatsApp. We reply within 24 hours.',
       closeCtaPkg: 'View packages',
       closeCtaWa: 'Contact on WhatsApp',
       fitLabel: 'Best for you if',
@@ -457,7 +457,7 @@ window.GH_DIRECT = {
       close: 'Close',
       placeholder: '[PLACEHOLDER] Sample preview — replace with final asset',
       formTitle: 'Confirm your package',
-      formLead: 'We review your selection and confirm scope and pricing within one business day.',
+      formLead: 'We review your selection and confirm scope and pricing within 24 hours.',
       name: 'Full name',
       phone: 'Mobile / WhatsApp',
       email: 'Email',
@@ -478,12 +478,12 @@ window.GH_DIRECT = {
       meetingCtaForm: 'Request a recommendation',
       meetingWaText: 'Hello — I would like a package recommendation for my project via GH Direct.',
       meetingFormTitle: 'Package recommendation request',
-      meetingFormLead: 'We review your requirements and recommend a package within one business day — no commitment.',
+      meetingFormLead: 'We review your requirements and recommend a package within 24 hours — no commitment.',
       faqTitle: 'Frequently asked questions',
       faq: [
         {
           q: 'What does “from” mean?',
-          a: 'A published entry figure for the package scope as written. Final pricing is locked after we review drawings, timeline, and requirements — usually within one business day.',
+          a: 'A published entry figure for the package scope as written. Final pricing is locked after we review drawings, timeline, and requirements — usually within 24 hours.',
         },
         {
           q: 'Are these final prices?',
@@ -507,7 +507,7 @@ window.GH_DIRECT = {
         },
         {
           q: 'What happens after I submit a request?',
-          a: 'We review within one business day, confirm scope and price, then issue a delivery plan.',
+          a: 'We review within 24 hours, confirm scope and price, then issue a delivery plan.',
         },
         {
           q: 'How many revision rounds are included?',
@@ -541,7 +541,7 @@ window.GH_DIRECT = {
       faqPublic: [
         {
           q: 'How is pricing set?',
-          a: 'After you choose a package or items, we review drawings, timeline, and requirements, then confirm a quote — usually within one business day.',
+          a: 'After you choose a package or items, we review drawings, timeline, and requirements, then confirm a quote — usually within 24 hours.',
         },
         {
           q: 'Is online checkout available?',
@@ -561,7 +561,7 @@ window.GH_DIRECT = {
         },
         {
           q: 'What happens after I submit a request?',
-          a: 'We review within one business day, confirm scope and pricing, then set the delivery plan.',
+          a: 'We review within 24 hours, confirm scope and pricing, then set the delivery plan.',
         },
         {
           q: 'How many revision rounds are included?',
