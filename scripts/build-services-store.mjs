@@ -11,7 +11,7 @@ import { fileURLToPath } from 'url';
 import { renderPartial } from './layout-partials.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ROBOTS = 'noindex,follow'; // TODO-PUBLISH: change to 'index,follow' and add both URLs to sitemap.xml
+const ROBOTS = 'index,follow'; // published (owner approval)
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/services-store.json'), 'utf8'));
 const WA = '966502786513';
 
