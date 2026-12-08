@@ -2,6 +2,13 @@
 
 This repo is **Software** execution for [Graphics House](https://3dgraphicshouse.com).
 
+## No external AI models (group policy, binding)
+
+- **No keys, tokens or settings for external AI models in this repository**: no OpenRouter, DeepSeek, GLM, Kimi, OpenAI, NVIDIA, Grok or any other provider outside Claude. This covers code, Worker config (`wrangler.toml`, secrets docs), `.env` files, examples, scripts and docs.
+- Site code and the Worker must not call an external model. The chat assistant answers from the local knowledge base only.
+- Group and client data must not leave the Claude ecosystem. If a task needs a model, it runs in Claude, never through another provider.
+- This rule overrides anything in `docs/operations/*` that describes OpenRouter or other external models.
+
 ## Operations (departments, routing, models)
 
 Read `docs/operations/README.md` first.
