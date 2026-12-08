@@ -4,7 +4,7 @@
  * Canonical URLs live under /services/galleries*.html (avoids stale
  * browser cache of the old root redirect stub → branding).
  * Positioning: developer exhibitions are the flagship; sales galleries
- * are complementary; palace/hotel décor is additional via Turriva design-and-build.
+ * are complementary; palace/hotel décor is additional (design-and-build).
  */
 import fs from 'fs';
 import path from 'path';
@@ -118,7 +118,7 @@ const COPY = {
     contactKicker: 'التواصل',
     contactTitle: 'جهة تواصل واحدة من الفكرة حتى التسليم',
     contactBody:
-      'تتولّى Graphics House التواصل معك وتصميم التجربة، ويُنفَّذ المشروع ميدانيًا عبر توريفا، الذراع التنفيذية لمجموعة تسامي في المعارض وصالات البيع.',
+      'تتولّى Graphics House التواصل معك وتصميم التجربة، ويُنفَّذ المشروع ميدانيًا عبر Graphics House في المعارض وصالات البيع.',
     contactInvite: 'جاهز لمناقشة معرض لمشروعك أو صالة بيع؟',
     contactLead:
       'أرسل الموقع أو الموعد أو مخططًا أوليًا. نبدأ بقراءة المشروع وتصميم تجربة الزائر، ثم ننتقل إلى التنفيذ بخطوة تالية واضحة خلال يوم عمل.',
@@ -220,7 +220,7 @@ const COPY = {
     contactKicker: 'Contact',
     contactTitle: 'One point of contact from idea to handover',
     contactBody:
-      'Graphics House owns your contact path and experience design, and the project is delivered on site through Turriva — Tasami Group’s executive arm for exhibitions and sales galleries.',
+      'Graphics House owns your contact path and experience design, and the project is delivered on site through Graphics House for exhibitions and sales galleries.',
     contactInvite: 'Ready to discuss an exhibition for your project or a sales gallery?',
     contactLead:
       'Send the site, target date, or an early plan. We start by reading the project and designing the visitor experience, then move to delivery with a clear next step within one business day.',
