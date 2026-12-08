@@ -12,7 +12,7 @@ export const PHONES = {
   bh: { display: '+973 3215 0369', wa: '97332150369', label: { ar: 'البحرين', en: 'Bahrain' } },
 };
 export const EMAIL = 'info@3dgraphicshouse.com';
-export const RESPONSE_SLA = { ar: 'نرد خلال يوم عمل واحد', en: 'We reply within one business day' };
+export const RESPONSE_SLA = { ar: 'نرد خلال 24 ساعة', en: 'We reply within 24 hours' };
 
 export const SITE = {
  company: {
