@@ -16,18 +16,13 @@ wrangler deploy
 
 - `POST https://3dgraphicshouse.com/api/form` — lead forms
 - `POST https://3dgraphicshouse.com/api/subscribe` — newsletter
-- `POST https://3dgraphicshouse.com/api/chat` — site assistant (knowledge base + optional OpenRouter)
+- `POST https://3dgraphicshouse.com/api/chat` — site assistant (built-in knowledge base only)
 
 Allowed origins: `3dgraphicshouse.com`, `www.3dgraphicshouse.com`
 
-## Optional secrets (chat AI)
+## Chat assistant
 
-```bash
-wrangler secret put OPENROUTER_API_KEY   # enables DeepSeek replies for free-text questions
-# wrangler secret put OPENROUTER_CHAT_MODEL  # default: deepseek/deepseek-chat
-```
-
-Without `OPENROUTER_API_KEY`, `/api/chat` uses the built-in knowledge base only (no extra cost).
+`/api/chat` answers only from the built-in knowledge base (`gh-chat-knowledge.js`, `gh-chat-matcher.js`, `gh-site-knowledge.js`). No external AI model is called and chat messages are not stored (group policy: no external models).
 
 ## Client
 
