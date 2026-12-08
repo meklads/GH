@@ -121,7 +121,7 @@ const COPY = {
       'تتولّى Graphics House التواصل معك وتصميم التجربة، ويُنفَّذ المشروع ميدانيًا عبر Graphics House في المعارض وصالات البيع.',
     contactInvite: 'جاهز لمناقشة معرض لمشروعك أو صالة بيع؟',
     contactLead:
-      'أرسل الموقع أو الموعد أو مخططًا أوليًا. نبدأ بقراءة المشروع وتصميم تجربة الزائر، ثم ننتقل إلى التنفيذ بخطوة تالية واضحة خلال يوم عمل.',
+      'أرسل الموقع أو الموعد أو مخططًا أوليًا. نبدأ بقراءة المشروع وتصميم تجربة الزائر، ثم ننتقل إلى التنفيذ بخطوة تالية واضحة خلال 24 ساعة.',
   },
   en: {
     file: 'services/galleries-en.html',
@@ -223,7 +223,7 @@ const COPY = {
       'Graphics House owns your contact path and experience design, and the project is delivered on site through Graphics House for exhibitions and sales galleries.',
     contactInvite: 'Ready to discuss an exhibition for your project or a sales gallery?',
     contactLead:
-      'Send the site, target date, or an early plan. We start by reading the project and designing the visitor experience, then move to delivery with a clear next step within one business day.',
+      'Send the site, target date, or an early plan. We start by reading the project and designing the visitor experience, then move to delivery with a clear next step within 24 hours.',
   },
 };
 
