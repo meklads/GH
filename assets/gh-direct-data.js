@@ -179,9 +179,9 @@ window.GH_DIRECT = {
       total: 'الإجمالي التقديري',
       totalNote: 'تقدير يبدأ من — يُؤكَّد عند التواصل',
       trustLine:
-        'دون دفع إلكتروني · تأكيد النطاق خلال يوم عمل · نواة وانطلاق «يبدأ من» · توقيع بعرض سعر',
+        'دون دفع إلكتروني · تأكيد النطاق خلال 24 ساعة · نواة وانطلاق «يبدأ من» · توقيع بعرض سعر',
       trustLinePublic:
-        'دون دفع إلكتروني · تأكيد النطاق خلال يوم عمل · التسعير حسب النطاق بعد الاجتماع',
+        'دون دفع إلكتروني · تأكيد النطاق خلال 24 ساعة · التسعير حسب النطاق بعد الاجتماع',
       unpricedNote: 'تواصل عبر واتساب',
       unpricedLine: 'يُضاف — يُؤكَّد السعر عبر واتساب',
       emptyBuilder: 'اختر خدمة واحدة على الأقل لعرض الإجمالي',
@@ -445,9 +445,9 @@ window.GH_DIRECT = {
       total: 'Estimated total',
       totalNote: 'Starting-from estimate — confirmed when we talk',
       trustLine:
-        'No online checkout · Scope confirmed within one business day · Core & Launch from-prices · Signature by quote',
+        'No online checkout · Scope confirmed within 24 hours · Core & Launch from-prices · Signature by quote',
       trustLinePublic:
-        'No online checkout · Scope confirmed within one business day · Pricing to scope after the meeting',
+        'No online checkout · Scope confirmed within 24 hours · Pricing to scope after the meeting',
       unpricedNote: 'Contact on WhatsApp',
       unpricedLine: 'Added — price confirmed via WhatsApp',
       emptyBuilder: 'Add at least one service to see the total',
