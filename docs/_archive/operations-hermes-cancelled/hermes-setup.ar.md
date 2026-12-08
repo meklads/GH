@@ -1,3 +1,5 @@
+> **ملغى (2026-12-08): يخالف سياسة النماذج.** مؤرشف للمرجع فقط، لا يُطبَّق. انظر `docs/_archive/operations-hermes-cancelled/README.md` و`AGENTS.md`.
+
 # إعداد Hermes + OpenRouter — Graphics House
 
 دليل خطوة بخطوة. Hermes هنا = **[Hermes Agent](https://hermes-agent.ai)** (Nous Research) متصل بـ OpenRouter. إن كنت تستخدم **Hermify** (استضافة)، نفس المنطق — المفتاح و الـ system prompt من لوحة Hermify.
