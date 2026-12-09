@@ -178,7 +178,7 @@ function render(L) {
 <link rel="stylesheet" href="assets/tailwind.min.css?v=1">
 <link rel="stylesheet" href="assets/gh-site-enhancements.css?v=50">
 <link rel="stylesheet" href="assets/gh-tokens.css?v=2">
-<link rel="stylesheet" href="assets/gh-float-widgets.css?v=15">
+<link rel="stylesheet" href="assets/gh-float-widgets.css?v=16">
 ${en ? '' : '<link rel="stylesheet" href="assets/gh-ar-typography.css?v=7">\n'}<link rel="stylesheet" href="assets/site-header.css?v=70" data-gh-header-css="1">
 <link rel="stylesheet" href="assets/gh-footer-lock.css?v=5" data-gh-footer-lock="1">
 <link rel="stylesheet" href="assets/services-store.css?v=2">

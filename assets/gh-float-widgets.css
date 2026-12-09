@@ -217,6 +217,28 @@ html[dir="ltr"]:not([lang="ar"]) .gh-float-tip {
 
 #ghPopup.open { display: flex; }
 
+/* Scroll lock (INBOX 39): html carries overflow-x:clip on many pages, which stops
+   body{overflow:hidden} from reaching the viewport, so lock html itself. */
+html:has(#ghPopup.open),
+html:has(#ghPopup.open) body { overflow: hidden !important; overscroll-behavior: none; }
+#ghPopup { overscroll-behavior: contain; }
+
+/* RTL-safe hidden helpers (INBOX 39): inline left:-9999px widened Arabic pages
+   to ~10000px. Clip in place instead of pushing off-canvas. */
+.gh-honeypot {
+  left: 0 !important; right: auto !important; top: 0;
+  width: 1px !important; height: 1px !important; overflow: hidden !important;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; pointer-events: none;
+}
+.skip-to-main:not(:focus) {
+  left: 0 !important; right: auto !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.skip-to-main:focus {
+  left: 12px !important; top: 12px; z-index: 100000; background: #fff; color: #000;
+  padding: 10px 14px; border: 1px solid #000;
+}
+
 .gh-popup-box {
   background: #fff;
   width: 100%;

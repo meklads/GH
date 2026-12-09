@@ -380,6 +380,10 @@ html[dir="rtl"] #ghChatPanel.gh-chat-panel {
 body.gh-chat-open {
   overflow: hidden;
 }
+/* INBOX 39: body lock alone fails when html has overflow-x:clip. */
+html:has(body.gh-chat-open),
+html:has(body.gh-chat-open) body { overflow: hidden !important; overscroll-behavior: none; }
+#ghChatPanel.gh-chat-panel { overscroll-behavior: contain; }
 
 @media (max-width: 480px) {
   #ghChatPanel.gh-chat-panel {

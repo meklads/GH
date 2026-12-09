@@ -1863,6 +1863,9 @@ html[dir='ltr'] .ghd-hero-rule {
 }
 
 body.ghd-modal-open { overflow: hidden; }
+/* INBOX 39: body lock alone fails when html has overflow-x:clip. */
+html:has(body.ghd-modal-open),
+html:has(body.ghd-modal-open) body { overflow: hidden !important; overscroll-behavior: none; }
 
 /* —— Conversion UX: paths, who-for, next, compose groups —— */
 .ghd-paths {
