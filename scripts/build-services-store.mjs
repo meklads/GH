@@ -181,11 +181,11 @@ function render(L) {
 <link rel="stylesheet" href="assets/gh-float-widgets.css?v=15">
 ${en ? '' : '<link rel="stylesheet" href="assets/gh-ar-typography.css?v=7">\n'}<link rel="stylesheet" href="assets/site-header.css?v=70" data-gh-header-css="1">
 <link rel="stylesheet" href="assets/gh-footer-lock.css?v=5" data-gh-footer-lock="1">
-<link rel="stylesheet" href="assets/services-store.css?v=1">
+<link rel="stylesheet" href="assets/services-store.css?v=2">
 <script defer src="assets/site-header.js?v=12"></script>
 <script defer src="assets/lang-switch.js?v=2"></script>
 <script defer src="assets/gh-cta-track.js?v=1"></script>
-<script defer src="assets/services-store.js?v=1"></script>
+<script defer src="assets/services-store.js?v=2"></script>
 </head>
 <body class="ss-page" data-page="${t.page}">
 ${renderPartial(en ? 'header-en.html' : 'header-ar.html', 0, en)}

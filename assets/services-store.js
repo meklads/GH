@@ -67,6 +67,7 @@
     dlg.classList.remove('is-done');
     fb.className = 'ss-fb'; fb.textContent = '';
     if (id && sel.querySelector('option[value="' + id + '"]')) sel.value = id;
+    document.documentElement.classList.add('ss-lock');
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     loadTs();
     var n = form.elements.name; if (n) n.focus();
@@ -74,8 +75,9 @@
   }
   function close() {
     if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
+    document.documentElement.classList.remove('ss-lock');
   }
-  dlg.addEventListener('close', function () { if (lastFocus && lastFocus.focus) lastFocus.focus(); });
+  dlg.addEventListener('close', function () { document.documentElement.classList.remove('ss-lock'); if (lastFocus && lastFocus.focus) lastFocus.focus(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
   document.querySelectorAll('[data-ss-close]').forEach(function (b) { b.addEventListener('click', close); });
   document.querySelectorAll('[data-ss-open]').forEach(function (b) {
