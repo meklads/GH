@@ -1,6 +1,6 @@
 /* Services store (shop.html / shop-en.html). Light page: white/cream, grey support, black for headings and main buttons only, gold as a thin line or dot. */
-.ss{--ink:#0a0a0b;--ink2:#2b2b2e;--grey:#6b6a66;--grey2:#9a978f;--line:#e6e1d7;--cream:#f7f3ec;--cream2:#fbf8f3;--white:#fff;--gold:#b8955a;--r:20px;--max:78rem;
-  background:var(--white);color:var(--ink2);font-family:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.ss,.ss-dlg{--ink:#0a0a0b;--ink2:#2b2b2e;--grey:#6b6a66;--grey2:#9a978f;--line:#e6e1d7;--cream:#f7f3ec;--cream2:#fbf8f3;--white:#fff;--gold:#b8955a;--r:20px;--max:78rem}
+.ss{background:var(--white);color:var(--ink2);font-family:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
 html[lang="en"] .ss{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .ss *,.ss *::before,.ss *::after{box-sizing:border-box}
 .ss img{max-width:100%;display:block}
@@ -102,22 +102,29 @@ html[lang="en"] .ss-hero h1{font-size:clamp(2.5rem,5.6vw,4.9rem);line-height:1.0
 .ss-band p{margin-top:10px;color:var(--grey)}
 .ss-band__cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px;margin-top:24px}
 
-/* dialog form */
-.ss-dlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:var(--r);padding:0;background:var(--white);color:var(--ink2);box-shadow:0 40px 80px -20px rgba(0,0,0,.35);font-family:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif}
+/* dialog form (the dialog sits outside .ss, so it carries its own variables, box model and solid colours) */
+.ss-dlg{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;border:0;border-radius:20px;padding:0;background:#fff;color:#2b2b2e;box-shadow:0 40px 80px -20px rgba(0,0,0,.35);font-family:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.6;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:2147483000}
+.ss-dlg *,.ss-dlg *::before,.ss-dlg *::after{box-sizing:border-box}
+.ss-dlg[open]:not(:modal){position:fixed;inset:12px;margin:auto;height:max-content}
 html[lang="en"] .ss-dlg{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
-.ss-dlg::backdrop{background:rgba(20,18,14,.45)}
+.ss-dlg::backdrop{background:rgba(10,10,11,.72)}
+html.ss-lock,html.ss-lock body{overflow:hidden!important;overscroll-behavior:none}
+@media(max-width:599px){.ss-dlg{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:16px}}
 .ss-dlg__in{padding:26px 22px 22px;position:relative}
 @media(min-width:600px){.ss-dlg__in{padding:32px 32px 26px}}
 .ss-dlg h2{font-size:1.4rem;color:var(--ink);margin:0 0 6px;font-weight:700}
 .ss-dlg__sub{color:var(--grey);font-size:.92rem;margin:0 0 18px}
 .ss-dlg__x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--white);font-size:1.3rem;line-height:1;cursor:pointer;color:var(--ink)}
 .ss-f{display:grid;gap:14px}
-.ss-f label{display:grid;gap:6px;font-size:.88rem;font-weight:600;color:var(--ink2)}
-.ss-f label i{color:var(--gold);font-style:normal}
-.ss-f input,.ss-f select,.ss-f textarea{width:100%;min-height:48px;border:1px solid #d9d3c7;border-radius:12px;padding:10px 14px;font:inherit;font-size:1rem;background:var(--white);color:var(--ink)}
+.ss-f label{display:block;font-size:.88rem;font-weight:600;color:#2b2b2e;margin:0;text-align:start}
+.ss-f label>input,.ss-f label>select,.ss-f label>textarea{margin-top:6px}
+.ss-f label i{color:var(--gold);font-style:normal;display:inline;margin-inline-start:2px}
+.ss-f input,.ss-f select,.ss-f textarea{display:block;width:100%;min-height:48px;border:1px solid #d9d3c7;border-radius:12px;padding:10px 14px;font:inherit;font-size:16px;font-weight:500;line-height:1.4;background-color:#fff;color:#0a0a0b;-webkit-appearance:none;appearance:none;box-shadow:none}
+.ss-f select{padding-inline-end:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232b2b2e' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;background-size:12px 8px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+html[lang="en"] .ss-f select,.ss-dlg[dir="ltr"] .ss-f select{background-position:right 14px center}
 .ss-f textarea{min-height:84px;resize:vertical}
 .ss-f input:focus,.ss-f select:focus,.ss-f textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
-.ss-f .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ss-f .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;inset-inline-start:0}
 .ss-fb{font-size:.9rem;min-height:1.2em}
 .ss-fb.err{color:#a3322a}
 .ss-fb.ok{color:#2c6b3f}
