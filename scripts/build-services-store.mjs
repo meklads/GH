@@ -32,7 +32,7 @@ const T = {
     idxLabel: 'أقسام الصفحة',
     majorK: 'الخدمات الكبرى', majorH: 'أربع خدمات لإطلاق مشروعك', majorP: 'نطاق كل مشروع يختلف، لذلك يصلك عرض سعر بعد فهم مشروعك.',
     quote: 'اطلب عرض سعر', details: 'التفاصيل',
-    quickK: 'خدمات سريعة', quickH: 'خدمات سريعة بنطاق واضح', quickP: 'ست خدمات محددة المخرجات، تبدأ بسرعة وتناسب احتياجًا واحدًا.',
+    quickK: 'خدمات سريعة', gDesign: 'تصميم وعروض', gGrowth: 'نمو ومبيعات', quickH: 'خدمات سريعة بنطاق واضح', quickP: 'ست خدمات محددة المخرجات، تبدأ بسرعة وتناسب احتياجًا واحدًا.',
     from: 'ابتداءً من', askQuote: 'اطلب عرضًا', durNote: 'تقديرية', request: 'اطلب الخدمة', pdf: 'حمّل PDF',
     attr: 'الذراع التسويقي لـGraphics House',
     up: 'مشروعك يحتاج إطلاقًا كاملًا؟', upLink: 'الباقات', pkg: 'Packages.html',
@@ -59,7 +59,7 @@ const T = {
     idxLabel: 'On this page',
     majorK: 'Major services', majorH: 'Four services to launch your project', majorP: 'Every project has its own scope, so you receive a quote once we understand yours.',
     quote: 'Request a quote', details: 'Details',
-    quickK: 'Quick services', quickH: 'Quick services with a clear scope', quickP: 'Six services with defined deliverables that start fast and fit a single need.',
+    quickK: 'Quick services', gDesign: 'Design and presentations', gGrowth: 'Growth and sales', quickH: 'Quick services with a clear scope', quickP: 'Six services with defined deliverables that start fast and fit a single need.',
     from: 'From', askQuote: 'Request a quote', durNote: 'estimated', request: 'Request this service', pdf: 'Download PDF',
     attr: 'The marketing arm of Graphics House',
     up: 'Need a full project launch?', upLink: 'Packages', pkg: 'Packages-en.html',
@@ -107,7 +107,7 @@ function render(L) {
         </div>
       </article>`).join('');
 
-  const quickHtml = quick.map((s, i) => {
+  const quickCards = quick.map((s, i) => {
     const price = s.price_mode === 'from' && s.price
       ? `<p class="ss-qcard__price"><small>${t.from}</small>${fmt(s.price)} ${cur}</p>`
       : `<p class="ss-qcard__price ss-qcard__price--quote">${t.askQuote}</p>`;
@@ -117,7 +117,7 @@ function render(L) {
     const pdf = s.pdf
       ? `<a class="ss-btn ss-btn--line ss-btn--sm" href="${esc(s.pdf)}" download data-cta="quick-pdf-${s.id}">${t.pdf}</a>`
       : `<a class="ss-btn ss-btn--line ss-btn--sm" hidden data-pdf-slot="${s.id}">${t.pdf}</a>`;
-    return `
+    const html = `
       <article class="ss-qcard rv" id="q-${s.id}">${s.image ? `
         <figure class="ss-qcard__img">${img(s.image, L, { sizes: '(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw' })}<figcaption>${esc(s.image.caption[L])}</figcaption></figure>` : ''}
         <div class="ss-qcard__top"><span class="ss-qcard__num">${String(i + 1).padStart(2, '0')}</span><span class="ss-qcard__name">${esc(s.name[L])}</span></div>
@@ -130,7 +130,11 @@ function render(L) {
         </div>
         <p class="ss-qcard__up">${t.up} <a href="${t.pkg}" data-cta="quick-upgrade-${s.id}">${t.upLink} ${ARROW}</a></p>
       </article>`;
-  }).join('');
+    return { g: s.group || 'design', html };
+  });
+
+  const qGroup = (g, title) => `<div class="ss-qgroup"><h3 class="ss-qgroup__t">${title}</h3><div class="ss-qgrid">${quickCards.filter((c) => c.g === g).map((c) => c.html).join('')}</div></div>`;
+  const quickHtml = qGroup('design', t.gDesign) + qGroup('growth', t.gGrowth);
 
   const options = [...major, ...quick].map((s) => `<option value="${s.id}">${esc(s.name[L])}</option>`).join('')
     + `<option value="general">${t.general}</option>`;
@@ -181,7 +185,7 @@ function render(L) {
 <link rel="stylesheet" href="assets/gh-float-widgets.css?v=16">
 ${en ? '' : '<link rel="stylesheet" href="assets/gh-ar-typography.css?v=7">\n'}<link rel="stylesheet" href="assets/site-header.css?v=70" data-gh-header-css="1">
 <link rel="stylesheet" href="assets/gh-footer-lock.css?v=5" data-gh-footer-lock="1">
-<link rel="stylesheet" href="assets/services-store.css?v=2">
+<link rel="stylesheet" href="assets/services-store.css?v=4">
 <script defer src="assets/site-header.js?v=12"></script>
 <script defer src="assets/lang-switch.js?v=2"></script>
 <script defer src="assets/gh-cta-track.js?v=1"></script>
@@ -223,8 +227,7 @@ ${renderPartial(en ? 'header-en.html' : 'header-ar.html', 0, en)}
   <section class="ss-sec ss-quick" id="quick" aria-labelledby="ss-quick-h">
     <div class="ss-wrap">
       <header class="ss-sec__head"><p class="ss-k">${t.quickK}</p><h2 id="ss-quick-h">${t.quickH}</h2><p>${t.quickP}</p></header>
-      <div class="ss-qgrid">${quickHtml}
-      </div>
+      ${quickHtml}
       <div class="ss-qfoot"><p>${t.foot1}</p><p>${t.foot2}</p>${t.digital ? `<p class="ss-digital">${t.digital}</p>` : ''}</div>
     </div>
   </section>
