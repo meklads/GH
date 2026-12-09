@@ -17,7 +17,7 @@ This repo is **Software** execution for [Graphics House](https://3dgraphicshouse
 ## Forms and modals: mobile screenshots are mandatory
 
 - **No PR that touches a form, modal, popup, chat panel or their CSS/JS merges without mobile screenshots.** Run `npm run qa:mobile` (first time: `npx playwright install chromium`). It opens every form/modal at 375 and 430 px in AR and EN and fails on a missing modal background, overlapping text, a field off screen, or a page behind the modal that still scrolls.
-- The PR must pass the **Mobile modal QA** GitHub check and include before/after screenshots from `qa-artifacts/mobile-modals/` (also uploaded as the check's artifact).
+- The PR must pass the **Mobile modal QA** GitHub check and include before/after screenshots from `qa-artifacts/mobile-modals/` (also uploaded as the check's artifact). Until `scripts/ci/mobile-modals.yml` is moved to `.github/workflows/` (needs a token with the `workflow` scope), run it locally and paste the summary line of `report.txt` into the PR.
 - A new form or modal gets a scenario in `scripts/qa-mobile-modals.mjs` in the same PR.
 - `scripts/qa-mobile-modals.known.json` lists failures that already exist on main. Fix them and delete the line. Never add a line without the owner's approval.
 
