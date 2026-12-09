@@ -57,20 +57,23 @@ gtag('config','G-Y67JVE898Z');gtag('config','G-NKM4H1FFBL');
 
  /* BODY GRID */
  .cb { max-width:1200px; margin:0 auto; padding:80px 40px 100px; display:grid; grid-template-columns:400px 1fr; gap:72px; align-items:start; }
- @media(max-width:960px){ .cb { grid-template-columns:1fr; gap:48px; } }
+ @media(max-width:960px){ .cb { grid-template-columns:minmax(0,1fr); gap:48px; } }
  @media(max-width:600px){ .cb { padding:48px 20px 72px; } }
 
  /* FORM */
  .fw { background:#fff; border-radius:16px; padding:48px; box-shadow:0 4px 40px rgba(0,0,0,.06); border:1px solid rgba(0,0,0,.05); order:2; }
+ /* INBOX 39: keep the form inside 375px */
+ .fw select, .fw input, .fw textarea { max-width:100%; min-width:0; }
+ @media(max-width:600px){ .fw { padding:28px 20px; } }
  @media(max-width:960px){ .fw { order:1; } }
  .fw h2 { font-size:clamp(28px,3vw,44px); font-weight:300; font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif; margin-bottom:8px; }
  .fw .sub { font-size:14px; color:#666; line-height:1.9; margin-bottom:24px; }
  .chk { list-style:none; margin-bottom:28px; display:flex; flex-direction:column; gap:8px; }
  .chk li { display:flex; align-items:center; gap:10px; font-size:13px; color:#555; }
  .chk li::before { content:''; width:18px; height:18px; min-width:18px; border:1.5px solid var(--gold); border-radius:50%; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A84C' stroke-width='3'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center/10px; }
- .fr { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+ .fr { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; margin-bottom:14px; }
  .fs { margin-bottom:14px; }
- @media(max-width:540px){ .fr { grid-template-columns:1fr; } }
+ @media(max-width:540px){ .fr { grid-template-columns:minmax(0,1fr); } }
  .fg { display:flex; flex-direction:column; gap:5px; }
  .fg label { font-size:12px; font-weight:700; color:#555; letter-spacing:.03em; }
  .fg input,.fg select,.fg textarea { padding:11px 14px; border:1.5px solid rgba(0,0,0,.1); border-radius:8px; font-size:14px; font-family:'Tajawal',sans-serif; color:#1A1A1A; background:#FAFAF8; outline:none; transition:border-color .3s,box-shadow .3s; text-align:right; }
@@ -144,11 +147,11 @@ gtag('config','G-Y67JVE898Z');gtag('config','G-NKM4H1FFBL');
 <script defer src="assets/contact-form.js?v=2"></script>
 <link rel="stylesheet" href="assets/tailwind.min.css?v=1">
 <link rel="stylesheet" href="assets/gh-site-enhancements.css?v=50">
-<link rel="stylesheet" href="assets/gh-float-widgets.css?v=15">
+<link rel="stylesheet" href="assets/gh-float-widgets.css?v=16">
 <link rel="stylesheet" href="assets/gh-ar-typography.css?v=7">
 <link rel="stylesheet" href="assets/site-header.css?v=71" data-gh-header-css="1">
 <link rel="stylesheet" href="assets/gh-footer-lock.css?v=5" data-gh-footer-lock="1">
-<link rel="stylesheet" href="assets/gh-chat-assistant.css?v=11">
+<link rel="stylesheet" href="assets/gh-chat-assistant.css?v=12">
 </head>
 <body class="gh-contact">
   <a href="#main" class="skip-to-main" style="position:absolute;left:-9999px;">Skip to main content</a>
