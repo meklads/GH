@@ -1,0 +1,39 @@
+# To activate: move this file to .github/workflows/mobile-modals.yml (needs a GitHub token with the "workflow" scope).
+name: Mobile modal QA
+
+# Opens every form / modal at 375 and 430 px (AR + EN), saves screenshots and
+# fails on: missing modal background, overlapping text, fields off screen,
+# page behind the modal not scroll-locked. Known failures on main are listed
+# in scripts/qa-mobile-modals.known.json (the list may only shrink).
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  mobile-modals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run mobile modal QA
+        run: npm run qa:mobile
+
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-modals-screenshots
+          path: qa-artifacts/mobile-modals
+          retention-days: 14

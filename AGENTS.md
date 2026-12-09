@@ -14,6 +14,13 @@ This repo is **Software** execution for [Graphics House](https://3dgraphicshouse
 - `docs/operations/README.md`: deploy, analytics and marketing ownership docs.
 - The former Hermes + OpenRouter setup (departments, routing, model policy, `~/.hermes/SOUL.md` persona) is **cancelled** and archived in `docs/_archive/operations-hermes-cancelled/`. Do not apply it.
 
+## Forms and modals: mobile screenshots are mandatory
+
+- **No PR that touches a form, modal, popup, chat panel or their CSS/JS merges without mobile screenshots.** Run `npm run qa:mobile` (first time: `npx playwright install chromium`). It opens every form/modal at 375 and 430 px in AR and EN and fails on a missing modal background, overlapping text, a field off screen, or a page behind the modal that still scrolls.
+- The PR must pass the **Mobile modal QA** GitHub check and include before/after screenshots from `qa-artifacts/mobile-modals/` (also uploaded as the check's artifact).
+- A new form or modal gets a scenario in `scripts/qa-mobile-modals.mjs` in the same PR.
+- `scripts/qa-mobile-modals.known.json` lists failures that already exist on main. Fix them and delete the line. Never add a line without the owner's approval.
+
 ## Software rules
 
 - Implement HTML/LP/build/Workers in **Cursor**; do not dump long HTML in chat.
