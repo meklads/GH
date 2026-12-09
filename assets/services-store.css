@@ -1,5 +1,5 @@
 /* Services store (shop.html / shop-en.html). Light page: white/cream, grey support, black for headings and main buttons only, gold as a thin line or dot. */
-.ss,.ss-dlg{--ink:#0a0a0b;--ink2:#2b2b2e;--grey:#6b6a66;--grey2:#9a978f;--line:#e6e1d7;--cream:#f7f3ec;--cream2:#fbf8f3;--white:#fff;--gold:#b8955a;--r:20px;--max:78rem}
+.ss,.ss-dlg{--ink:#0a0a0b;--ink2:#2b2b2e;--grey:#6b6a66;--grey2:#9a978f;--line:#e4e6e8;--cream:#f3f4f5;--cream2:#fafafa;--white:#fff;--gold:#b8955a;--r:20px;--max:78rem}
 .ss{background:var(--white);color:var(--ink2);font-family:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
 html[lang="en"] .ss{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .ss *,.ss *::before,.ss *::after{box-sizing:border-box}
@@ -142,6 +142,19 @@ html[lang="en"] .ss-f select,.ss-dlg[dir="ltr"] .ss-f select{background-position
 .ss-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* quick-card thumbnail (real work only; architecture not cropped) */
-.ss-qcard__img{margin:-4px -4px 14px;border-radius:12px;overflow:hidden;background:#f3efe7;border:1px solid rgba(0,0,0,.06)}
-.ss-qcard__img img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#f3efe7}
+.ss-qcard__img{margin:-4px -4px 14px;border-radius:12px;overflow:hidden;background:#eceeef;border:1px solid rgba(0,0,0,.06)}
+.ss-qcard__img img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#eceeef}
 .ss-qcard__img figcaption{font-size:.78rem;color:#6b6b6b;padding:6px 10px}
+
+/* INBOX 38: hierarchy + groups, no warm/gold backgrounds */
+.ss-qgroup+.ss-qgroup{margin-top:48px}
+.ss-qgroup__t{font-size:1.05rem;font-weight:700;color:var(--ink);margin:0 0 18px;display:flex;align-items:center;gap:12px}
+.ss-qgroup__t::after{content:"";flex:1;height:1px;background:var(--line)}
+@media(min-width:900px){
+.ss-major{grid-template-columns:repeat(3,1fr);gap:24px}
+.ss-mcard:first-child{grid-column:1/-1;flex-direction:row;align-items:stretch}
+.ss-mcard:not(:first-child) .ss-mcard__img{aspect-ratio:3/2}
+.ss-mcard:first-child .ss-mcard__img{flex:1.25;aspect-ratio:auto;min-height:420px}
+.ss-mcard:first-child .ss-mcard__body{flex:1;justify-content:center;padding:40px}
+.ss-mcard:first-child h3{font-size:clamp(1.7rem,2.6vw,2.3rem)}
+}

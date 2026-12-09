@@ -185,7 +185,8 @@
           "ar": "من أعمالنا: نسيم الحرم · منظور داخلي",
           "en": "From our work: Naseem Al Haram · interior"
         }
-      }
+      },
+      "group": "design"
     },
     {
       "id": "project-presentation",
@@ -237,7 +238,8 @@
           "ar": "من أعمالنا: واحة السلام · منظور جوي",
           "en": "From our work: Wahat Al Salam · aerial"
         }
-      }
+      },
+      "group": "design"
     },
     {
       "id": "company-profile",
@@ -289,7 +291,8 @@
           "ar": "من أعمالنا: النخيل، الأولى · منظور جوي",
           "en": "From our work: Al Nakheel, Al Oula · aerial"
         }
-      }
+      },
+      "group": "design"
     },
     {
       "id": "social-content",
@@ -321,7 +324,22 @@
       "price": null,
       "note": null,
       "attribution": true,
-      "pdf": null
+      "pdf": null,
+      "group": "growth",
+      "image": {
+        "src": "assets/services-store/social-content-1200.webp",
+        "src2x": "assets/services-store/social-content-2400.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": {
+          "ar": "مكتب مبيعات نهاري بمجسم أبيض وحاسوب",
+          "en": "Daytime sales office with a white maquette and a laptop"
+        },
+        "caption": {
+          "ar": "مكتب مبيعات عقاري · تصور توضيحي",
+          "en": "Real-estate sales office · Illustrative visual"
+        }
+      }
     },
     {
       "id": "lead-campaigns",
@@ -356,7 +374,22 @@
         "en": "Ad spend is paid by the client; no number of enquiries is guaranteed."
       },
       "attribution": true,
-      "pdf": null
+      "pdf": null,
+      "group": "growth",
+      "image": {
+        "src": "assets/services-store/lead-campaigns-1200.webp",
+        "src2x": "assets/services-store/lead-campaigns-2400.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": {
+          "ar": "مكتب بشاشة تحليل بجانب مجسم معماري",
+          "en": "Desk with an analytics screen beside an architectural maquette"
+        },
+        "caption": {
+          "ar": "مكتب تحليل الحملات · تصور توضيحي",
+          "en": "Campaign analytics desk · Illustrative visual"
+        }
+      }
     },
     {
       "id": "outsourced-sales",
@@ -388,7 +421,22 @@
       "price": null,
       "note": null,
       "attribution": true,
-      "pdf": null
+      "pdf": null,
+      "group": "growth",
+      "image": {
+        "src": "assets/services-store/outsourced-sales-1200.webp",
+        "src2x": "assets/services-store/outsourced-sales-2400.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": {
+          "ar": "استقبال صالة بيع عقارية بمجسم المشروع",
+          "en": "Sales gallery reception with the project maquette"
+        },
+        "caption": {
+          "ar": "صالة بيع نهارية · تصور توضيحي",
+          "en": "Daytime sales gallery · Illustrative visual"
+        }
+      }
     }
   ]
 }
