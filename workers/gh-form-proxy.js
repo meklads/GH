@@ -393,50 +393,64 @@ async function appendCollaboratorRow(env, payload) {
   return true;
 }
 
-async function finalizeCollaborator(payload, env, cors) {
+async function finalizeCollaborator(payload, env, cors, opts) {
   const key = env.WEB3FORMS_ACCESS_KEY;
-  if (!key) return json({ success: false, message: 'Form proxy not configured' }, 503, cors);
-
+  const verified = opts && opts.verified === true;
   const lang = payload.lang === 'ar' ? 'ar' : 'en';
   const name = payload.name || 'Collaborator';
   const email = payload.email;
 
-  const w3Body = {
-    subject: payload.subject || 'Collaborator profile — Graphics House (verified)',
-    from_name: 'Graphics House Collaborators',
-    name,
-    email,
-    phone: payload.phone || undefined,
-    city: payload.city,
-    source: 'collaborator',
-    form_type: 'collaborator',
-    discipline: payload.discipline,
-    portfolio_url: payload.portfolio_url,
-    cv_url: payload.cv_url,
-    message: (payload.message || '') + '\nEmail verified: yes',
-    botcheck: '',
-  };
-
-  const { ok, data } = await forwardWeb3Forms(w3Body, key, env);
-  if (!ok || !data?.success) {
-    return json(data || { success: false, message: 'Submit failed' }, 502, cors);
-  }
-
-  /* Keep a verified roster copy in Google Sheets (never blocks the visitor's success) */
+  /* Durable roster row first: the submission must not be lost when the e-mail step fails. */
+  let rowSaved = false;
   try {
-    await appendCollaboratorRow(env, payload);
+    rowSaved = await appendCollaboratorRow(env, { ...payload, verified });
   } catch (e) {
     console.error('sheet append failed', String(e).slice(0, 200));
+  }
+
+  let mailed = false;
+  if (key) {
+    const w3Body = {
+      subject: payload.subject || 'Collaborator profile — Graphics House',
+      from_name: 'Graphics House Collaborators',
+      name,
+      email,
+      phone: payload.phone || undefined,
+      city: payload.city,
+      source: 'collaborator',
+      form_type: 'collaborator',
+      discipline: payload.discipline,
+      portfolio_url: payload.portfolio_url,
+      cv_url: payload.cv_url,
+      message:
+        (payload.message || '') +
+        '\nEmail verified: ' +
+        (verified ? 'yes' : 'no (direct submission)'),
+      botcheck: '',
+    };
+    try {
+      const { ok, data } = await forwardWeb3Forms(w3Body, key, env);
+      mailed = ok && data?.success === true;
+    } catch (e) {
+      console.error('web3forms failed', String(e).slice(0, 200));
+    }
+  } else {
+    console.error('WEB3FORMS_ACCESS_KEY missing — collaborator e-mail step skipped');
+  }
+
+  if (!rowSaved && !mailed) {
+    return json({ success: false, message: 'Submit failed' }, 502, cors);
   }
 
   return json(
     {
       success: true,
-      verified: true,
+      verified,
+      rowSaved,
       message:
         lang === 'ar'
-          ? 'تم تأكيد بريدك واستلام ملفك. شكراً لك — سنتواصل عند الحاجة.'
-          : 'Email confirmed and profile received. Thank you — we will be in touch when needed.',
+          ? 'استلمنا ملفك بنجاح. سنراجعه ونتواصل معك عند وجود احتياج مناسب.'
+          : 'Your profile was received. We will review it and contact you when a suitable opportunity arises.',
     },
     200,
     cors
@@ -444,8 +458,22 @@ async function finalizeCollaborator(payload, env, cors) {
 }
 
 async function handleCollaboratorRequest(body, env, cors, request) {
-  const key = env.WEB3FORMS_ACCESS_KEY;
-  if (!key) return json({ success: false, message: 'Form proxy not configured' }, 503, cors);
+  /* Bot guards that need no keys, enforced server-side (the client copy alone can be bypassed):
+     the honeypot must be empty, and the form must not be submitted faster than a human can read it. */
+  if (String(body.botcheck || '').trim()) {
+    return json({ success: true, message: 'OK' }, 200, cors);
+  }
+  const elapsedMs = Number(body.form_open_ms);
+  if (Number.isFinite(elapsedMs) && elapsedMs >= 0 && elapsedMs < 2500) {
+    return json(
+      {
+        success: false,
+        message: 'Please take a moment, then submit again.',
+      },
+      429,
+      cors
+    );
+  }
 
   const turnstileToken = body['cf-turnstile-response'] || '';
   if (env.TURNSTILE_SECRET_KEY) {
@@ -508,11 +536,13 @@ async function handleCollaboratorRequest(body, env, cors, request) {
   };
 
   /* Brevo confirmation removed: accept verified-format submissions directly.
-     Apps Script (Google Sheet) sends the thank-you email from the owner Gmail. */
+     Apps Script (Google Sheet) sends the thank-you email from the owner Gmail.
+     No e-mail address is ever confirmed in this path, so nothing may claim it is. */
   const finalize = await finalizeCollaborator(
     { ...payload, subject: (payload.subject || 'Collaborator profile') + ' (email-matched)' },
     env,
-    cors
+    cors,
+    { verified: false }
   );
   return finalize;
 }
@@ -526,17 +556,18 @@ async function handleCollaboratorConfirm(token, env, cors) {
       cors
     );
   }
-  return finalizeCollaborator(payload, env, cors);
+  return finalizeCollaborator(payload, env, cors, { verified: true });
 }
 
 async function handleForm(body, env, cors, request) {
-  const key = env.WEB3FORMS_ACCESS_KEY;
-  if (!key) return json({ success: false, message: 'Form proxy not configured' }, 503, cors);
-
-  /* Collaborator roster: email confirm first */
+  /* Collaborator roster first: its durable Google Sheet row must be saved even when the
+     e-mail step is unavailable, so it is not gated on WEB3FORMS_ACCESS_KEY. */
   if (isCollaboratorBody(body) && body.action !== 'collaborator_finalize') {
     return handleCollaboratorRequest(body, env, cors, request);
   }
+
+  const key = env.WEB3FORMS_ACCESS_KEY;
+  if (!key) return json({ success: false, message: 'Form proxy not configured' }, 503, cors);
 
   const turnstileToken = body['cf-turnstile-response'] || '';
   if (env.TURNSTILE_SECRET_KEY) {
