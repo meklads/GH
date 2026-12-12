@@ -286,6 +286,35 @@ function isCollaboratorBody(body) {
   );
 }
 
+/* Every real form on the site sends at least one of these, so a body carrying none of them
+   is not a submission at all. Web3Forms still accepts such a body and answers success, which
+   would e-mail a near-empty message to the owner and tell the sender "success". */
+const IDENTITY_FIELDS = ['name', 'email', 'phone'];
+
+/* Deliberate markers that only our own forms send (see assets/*.js and lp/lp-v2.js).
+   Kept as an escape hatch for a future form that collects no name/phone/e-mail. */
+const KNOWN_FORM_SOURCES = new Set([
+  'ads', 'float', 'chat', 'partner', 'store', 'quote', 'project-launch',
+  'gh-direct', 'gh-direct-meeting', 'gh-direct-service', 'exhibition', 'lp',
+  'collaborator',
+]);
+
+function hasIdentityField(body) {
+  if (!body || typeof body !== 'object') return false;
+  return IDENTITY_FIELDS.some((field) => {
+    const value = body[field];
+    if (value === undefined || value === null) return false;
+    return String(value).trim() !== '';
+  });
+}
+
+function isKnownFormShape(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return false;
+  if (String(body.form_type || '').trim()) return true;
+  if (String(body.intent || '').trim()) return true;
+  return KNOWN_FORM_SOURCES.has(String(body.source || '').trim().toLowerCase());
+}
+
 async function sendBrevoTransactional(env, { to, subject, html, text }) {
   if (!env.BREVO_API_KEY) return false;
   const senderEmail = env.BREVO_SENDER_EMAIL || 'info@3dgraphicshouse.com';
@@ -566,6 +595,21 @@ async function handleForm(body, env, cors, request) {
     return handleCollaboratorRequest(body, env, cors, request);
   }
 
+  /* Shape guard, before anything else: a POST with no identifying field and no recognised
+     form marker is not an enquiry. Passing it on would make Web3Forms e-mail a near-empty
+     message and report success to the sender. */
+  if (!hasIdentityField(body) && !isKnownFormShape(body)) {
+    return json(
+      {
+        success: false,
+        message: 'يرجى إدخال الاسم ورقم الجوال أو البريد الإلكتروني.',
+        message_en: 'Please provide a name, phone number or e-mail address.',
+      },
+      400,
+      cors
+    );
+  }
+
   const key = env.WEB3FORMS_ACCESS_KEY;
   if (!key) return json({ success: false, message: 'Form proxy not configured' }, 503, cors);
 
@@ -715,7 +759,9 @@ export default {
       return json({ success: false, message: 'Invalid JSON' }, 400, cors);
     }
 
-    if (body.botcheck) {
+    /* A JSON `null` / primitive body used to throw here (500). Let it fall through to
+       handleForm, whose shape guard answers 400. */
+    if (body && typeof body === 'object' && body.botcheck) {
       return json({ success: true, message: 'OK' }, 200, cors);
     }
 

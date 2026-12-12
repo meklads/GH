@@ -25,3 +25,6 @@ components/
 # 4K masters of the LP v4 images (kept locally, never shipped)
 assets/lp-v3/4k/
 qa-artifacts/
+
+# Local state written by `wrangler dev` when testing the form proxy
+workers/.wrangler/
