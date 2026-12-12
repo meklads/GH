@@ -3,7 +3,8 @@
  * Services store: renders shop.html (AR) and shop-en.html (EN) from data/services-store.json
  * plus the canonical header/footer/float partials. Touches ONLY these two files.
  * Run: node scripts/build-services-store.mjs   (never the full `npm run build`)
- * Preview phase: pages are noindex and out of the sitemap. Flip ROBOTS below at publish.
+ * Published (owner approval): pages are index,follow and listed in the sitemap — ROBOTS below.
+ * Keep the head free of stale exclusion wording: scripts/qa-seo.mjs scans the whole file for it.
  */
 import fs from 'fs';
 import path from 'path';
@@ -152,7 +153,6 @@ function render(L) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Preview phase: noindex and out of sitemap. TODO-PUBLISH: index,follow + sitemap (scripts/build-services-store.mjs ROBOTS). -->
 <meta name="robots" content="${ROBOTS}">
 <title>${t.title}</title>
 <meta name="description" content="${esc(t.desc)}">
