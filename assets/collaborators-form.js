@@ -19,7 +19,7 @@
         captcha: 'Please complete the security check before submitting.',
         sending: 'Sending…',
         pending:
-          '<strong>Thank you.</strong><br>We sent a confirmation link to your email. Open it within 24 hours to complete your submission — this protects us from spam.',
+          '<strong>Thank you.</strong><br>Your profile was received. We will review it and contact you when a suitable opportunity arises.',
         success:
           '<strong>Thank you for your trust.</strong><br>Your profile was received. We appreciate your interest and will contact you at the earliest opportunity.',
         verified:
@@ -36,7 +36,7 @@
         captcha: 'يرجى إكمال التحقق الأمني قبل الإرسال.',
         sending: 'جارٍ الإرسال…',
         pending:
-          '<strong>شكراً لك.</strong><br>أرسلنا رابط تأكيد إلى بريدك. افتحه خلال 24 ساعة لإكمال الطلب — هذا يحمينا من الرسائل المزعجة.',
+          '<strong>شكراً لك.</strong><br>تم استلام ملفك. سنراجعه ونتواصل معك عند وجود احتياج مناسب.',
         success:
           '<strong>شكراً لثقتك وتقديرنا لك.</strong><br>تم استلام بياناتك. سنراجعها ونتواصل معك في أقرب فرصة.',
         verified:
@@ -200,26 +200,6 @@
     }
   }
 
-  function handleVerifiedQuery(form) {
-    var params = new URLSearchParams(location.search);
-    var verified = params.get('verified');
-    if (verified !== '1' && verified !== '0') return;
-    var feedback = ensureFeedback(form);
-    if (verified === '1') {
-      showFeedback(feedback, 'success', MSG.verified);
-      if (window.ghTrack) {
-        window.ghTrack('generate_lead', { form_name: 'collaborator_form', verified: true });
-      }
-    } else {
-      showFeedback(feedback, 'error', MSG.verifyFail);
-    }
-    scrollToFormFeedback(form);
-    if (history.replaceState) {
-      var clean = location.pathname + location.hash;
-      history.replaceState({}, '', clean);
-    }
-  }
-
   function handleConfirmToken(form) {
     var params = new URLSearchParams(location.search);
     var token = params.get('confirm');
@@ -276,11 +256,11 @@
     var form = document.getElementById('collaboratorForm');
     if (!form || form.dataset.wired === '1') return;
     form.dataset.wired = '1';
+    var formOpenedAt = Date.now();
 
     ensureSecurityFields(form);
     renderTurnstile(form);
     wireDisciplinePickers(form);
-    handleVerifiedQuery(form);
     handleConfirmToken(form);
 
     form.addEventListener('submit', function (e) {
@@ -361,6 +341,7 @@
         note: val(form, 'note'),
         message: lines.join('\n') + '\nNotify: ' + NOTIFY_EMAIL,
         botcheck: '',
+        form_open_ms: Date.now() - formOpenedAt,
       };
       if (phone.replace(/\D/g, '').length >= 8) {
         payload.phone = phone;
