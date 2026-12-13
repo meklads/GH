@@ -130,6 +130,21 @@ async function storeSubscriber(env, record) {
   await env.SUBSCRIBERS.put(key, JSON.stringify(record));
 }
 
+/* Clear, actionable answer when Turnstile verification fails — including a missing token
+   (an ad-blocker hiding the widget, a slow network). A bare 403 silently drops the lead;
+   this tells the visitor how to recover. Only reached once TURNSTILE_SECRET_KEY is set. */
+const CAPTCHA_FAIL = {
+  success: false,
+  message:
+    'تعذّر التحقق الآمن. يرجى تحديث الصفحة والمحاولة مجددًا، أو التواصل معنا عبر واتساب: ' +
+    NOTIFY_WHATSAPP_DISPLAY +
+    '.',
+  message_en:
+    'Security verification failed. Please refresh the page and try again, or reach us on WhatsApp: ' +
+    NOTIFY_WHATSAPP_DISPLAY +
+    '.',
+};
+
 async function verifyTurnstile(token, secret, ip) {
   if (!secret) return true;
   if (!token) return false;
@@ -186,7 +201,7 @@ async function handleSubscribe(body, env, cors, request) {
     request.headers.get('CF-Connecting-IP') || ''
   );
   if (env.TURNSTILE_SECRET_KEY && !turnstileOk) {
-    return json({ success: false, message: 'Captcha verification failed' }, 403, cors);
+    return json(CAPTCHA_FAIL, 400, cors);
   }
 
   const lang = body.language || body.lang || 'en';
@@ -512,7 +527,7 @@ async function handleCollaboratorRequest(body, env, cors, request) {
       request?.headers?.get('CF-Connecting-IP') || ''
     );
     if (!turnstileOk) {
-      return json({ success: false, message: 'Captcha verification failed' }, 403, cors);
+      return json(CAPTCHA_FAIL, 400, cors);
     }
   }
 
@@ -621,7 +636,7 @@ async function handleForm(body, env, cors, request) {
       request?.headers?.get('CF-Connecting-IP') || ''
     );
     if (!turnstileOk) {
-      return json({ success: false, message: 'Captcha verification failed' }, 403, cors);
+      return json(CAPTCHA_FAIL, 400, cors);
     }
   }
 
