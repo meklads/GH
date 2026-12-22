@@ -1344,21 +1344,37 @@ html[dir="rtl"] .mega-menu-solutions .mm-section-label {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 5px;
-  padding: 14px 16px 15px;
+  gap: 4px;
+  padding: 13px 16px 12px;
   flex: 1;
 }
-.mega-menu-solutions .mm-card--photo .mm-title,
+.mega-menu-solutions .mm-card--photo .mm-title {
+  text-align: center !important;
+  width: 100%;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: #FAFAF8 !important;
+  line-height: 1.35;
+}
 .mega-menu-solutions .mm-card--photo .mm-sub {
   text-align: center !important;
   width: 100%;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: rgba(255, 255, 255, 0.58) !important;
+  letter-spacing: 0 !important;
+  line-height: 1.5;
 }
 .mega-menu-solutions .mm-card--photo .mm-cta {
   margin-top: auto;
-  padding-top: 8px;
-  opacity: 0.85 !important;
+  padding-top: 6px;
+  opacity: 0.78 !important;
   transform: none !important;
   justify-content: center;
+  color: var(--header-gold-light) !important;
+}
+.mega-menu-solutions .mm-card--photo .mm-cta .material-symbols-outlined {
+  font-size: 18px !important;
 }
 .mega-menu-solutions .mm-card--photo:hover .mm-cta {
   opacity: 1 !important;
