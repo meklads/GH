@@ -1333,21 +1333,35 @@ html[dir="rtl"] .mega-menu-solutions .mm-section-label {
   height: 100%;
   object-fit: cover;
   display: block;
+  transform: scale(1.06);
   transition: transform 0.45s ease;
 }
 .mega-menu-solutions .mm-card--photo:hover .mm-thumb img {
-  transform: scale(1.05);
+  transform: scale(1.12);
 }
 .mega-menu-solutions .mm-card--photo .mm-body {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 12px 15px 13px;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 14px 16px 15px;
   flex: 1;
+}
+.mega-menu-solutions .mm-card--photo .mm-title,
+.mega-menu-solutions .mm-card--photo .mm-sub {
+  text-align: center !important;
+  width: 100%;
 }
 .mega-menu-solutions .mm-card--photo .mm-cta {
   margin-top: auto;
-  padding-top: 6px;
+  padding-top: 8px;
+  opacity: 0.85 !important;
+  transform: none !important;
+  justify-content: center;
+}
+.mega-menu-solutions .mm-card--photo:hover .mm-cta {
+  opacity: 1 !important;
 }
 .mega-menu-solutions .mm-bottom-grid {
   display: grid;
