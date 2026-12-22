@@ -274,7 +274,7 @@ footer{background:var(--emerald);color:rgba(255,255,255,.76);padding-block:3.6re
 .mbar{display:none}
 
 /* Reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s ease}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .38s ease,transform .38s ease}
 .rv.in{opacity:1;transform:none}
 
 @media(max-width:62rem){
@@ -284,13 +284,14 @@ footer{background:var(--emerald);color:rgba(255,255,255,.76);padding-block:3.6re
  .split,.pillars,.seg-grid,.roadmap,.gov-bar,.gal,.cases,.form-split{grid-template-columns:1fr}
  .split-copy{max-width:none}
  .wafloat{display:none}
- .mbar{position:fixed;inset-inline:0;bottom:0;z-index:80;display:grid;grid-template-columns:1.35fr 1fr;gap:.65rem;padding:.7rem var(--gut) calc(.7rem + env(safe-area-inset-bottom));background:rgba(6,31,22,.94);backdrop-filter:blur(10px);border-top:1px solid rgba(192,156,93,.3);transform:translateY(110%);transition:transform .3s ease}
+ .mbar{position:fixed;inset-inline:0;bottom:0;z-index:80;display:grid;grid-template-columns:1.35fr 1fr;gap:.65rem;padding:.58rem var(--gut) calc(.58rem + env(safe-area-inset-bottom));background:rgba(6,31,22,.94);backdrop-filter:blur(10px);border-top:1px solid rgba(192,156,93,.3);transform:translateY(110%);transition:transform .3s ease}
  .mbar.on{transform:none}
  .mbar .btn{min-height:2.85rem;padding:.5rem 1rem;font-size:.88rem}
  footer{padding-bottom:6.2rem}
 }
 @media(max-width:40rem){
- .hdr .btn{display:none}
+ .hdr-in{display:flex;justify-content:space-between}
+ .hdr-end{display:none}
  .f-row{grid-template-columns:1fr}
  .strip-grid{grid-template-columns:1fr}
  .strip-item + .strip-item::before{display:none}
@@ -799,7 +800,7 @@ footer{background:var(--emerald);color:rgba(255,255,255,.76);padding-block:3.6re
 
   var io=new IntersectionObserver(function(es){
    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-  },{rootMargin:'0px 0px -8% 0px'});
+  },{rootMargin:'0px 0px 80px 0px'});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
  }else{
   document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});

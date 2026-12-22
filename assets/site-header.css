@@ -1291,7 +1291,7 @@ html[dir="rtl"] .mega-menu-solutions .mm-section-label {
 }
 @media (min-width: 1100px) {
   .mega-menu-solutions .mm-grid--launch {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 .mega-menu-solutions .mm-card {
