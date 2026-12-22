@@ -231,6 +231,42 @@ footer{background:var(--emerald);color:rgba(255,255,255,.76);padding-block:3.6re
 .ft-links a:hover{color:var(--gold-2)}
 .ft-bot{padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.82rem;color:rgba(255,255,255,.58)}
 
+/* Laheq-style Full-Bleed Architectural Exhale Banner */
+.panorama{position:relative;width:100%;height:clamp(260px,44vw,520px);overflow:hidden;background:var(--emerald)}
+.panorama img{width:100%;height:100%;object-fit:cover;display:block}
+.panorama::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,31,22,.14) 0%,transparent 35%,rgba(6,31,22,.62) 100%);pointer-events:none}
+.panorama-cap{position:absolute;bottom:1.4rem;inset-inline-start:var(--gut);z-index:2;color:rgba(255,255,255,.86);font-size:.84rem;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+
+/* Pillar Header Visuals */
+.pillar{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.pillar-img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.pillar-in{padding:clamp(1.6rem,2.8vw,2.3rem);flex:1;display:flex;flex-direction:column}
+
+/* Live Reels Showcase (5 Flagship 60fps Deliverables) */
+.reels-hint{display:inline-flex;align-items:center;gap:.55rem;margin-top:.6rem;background:var(--emerald-2);color:var(--gold-2);border:1.5px solid rgba(192,156,93,.65);border-radius:100px;padding:.52rem 1.2rem;font-size:.9rem;font-weight:600;box-shadow:0 8px 22px rgba(6,31,22,.14)}
+.reels-hint::before{content:"▶";display:inline-grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--gold);color:var(--emerald);font-size:.66rem;flex:none}
+.reels-swipe-cue{display:none}
+.reels-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin-top:1.75rem}
+.reel-card{position:relative;background:var(--paper);border:1px solid rgba(192,156,93,.42);border-radius:14px;padding:7px;box-shadow:0 12px 32px rgba(6,31,22,.08);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;cursor:pointer;margin:0}
+.reel-card:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(6,31,22,.16);border-color:var(--gold)}
+.reel-card video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:9px;display:block;background:#04120c}
+.reel-play{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(6,31,22,.78);color:var(--gold-2);border:1.5px solid rgba(216,184,120,.85);display:grid;place-items:center;font-size:1rem;padding-inline-start:2px;box-shadow:0 8px 24px rgba(0,0,0,.38);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:transform .22s,background .22s,color .22s;pointer-events:none}
+.reel-card:hover .reel-play{transform:translate(-50%,-50%) scale(1.1);background:var(--gold);color:var(--emerald)}
+.reel-card figcaption{margin-top:.65rem;padding:.1rem .25rem .25rem;text-align:center}
+.reel-card figcaption b{display:block;font-size:.92rem;font-weight:600;color:var(--emerald-2);line-height:1.35}
+.reel-card figcaption span{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem}
+@media(max-width:1100px){.reels-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){
+ .reels-swipe-cue{display:block;margin-top:.55rem;font-size:.84rem;font-weight:600;color:var(--muted)}
+ .reels-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.85rem;padding:.2rem .15rem .85rem;margin-top:1rem;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+ .reel-card{flex:0 0 74%;max-width:290px;scroll-snap-align:center}
+}
+.vmodal{position:fixed;inset:0;z-index:300;background:rgba(4,20,14,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:1rem}
+.vmodal[hidden]{display:none!important}
+.vm-in{width:min(420px,94vw);text-align:center}
+.vm-x{display:inline-flex;align-items:center;justify-content:center;margin-bottom:.75rem;background:#fff;color:var(--emerald);border:0;border-radius:100px;padding:.5rem 1.4rem;font-weight:600;cursor:pointer;font-size:.9rem}
+.vm-in video{width:100%;aspect-ratio:9/16;max-height:82vh;background:#000;border-radius:14px;border:1px solid rgba(192,156,93,.4)}
+
 /* Floating WhatsApp (Desktop) & Mobile Sticky Bar */
 .wafloat{position:fixed;inset-inline-end:1.5rem;bottom:1.5rem;z-index:50;width:3.4rem;height:3.4rem;border-radius:50%;background:#08291d;border:1.5px solid var(--gold);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.28);transition:transform .2s,background .2s}
 .wafloat:hover{transform:translateY(-2px);background:#0d3828}
@@ -344,6 +380,11 @@ footer{background:var(--emerald);color:rgba(255,255,255,.76);padding-block:3.6re
  </div>
 </section>
 
+<div class="panorama rv" aria-label="منظور معماري بانورامي">
+ <img src="../assets/lp-v3/wahat-cam-12-2400.webp" alt="واحة السلام — تصور معماري جوي للحي السكني" loading="lazy">
+ <span class="panorama-cap">من أعمال Graphics House — منظور معماري شامل (واحة السلام، عقارات العيسائي)</span>
+</div>
+
 <section class="sec stone" id="framework">
  <div class="wrap">
   <div class="sec-head center rv">
@@ -362,6 +403,8 @@ footer{background:var(--emerald);color:rgba(255,255,255,.76);padding-block:3.6re
 
   <div class="pillars" id="pillars">
    <article class="pillar rv" data-pillar="p1">
+    <img class="pillar-img" src="../assets/lp-v3/albayan-03-1200.webp" alt="التأسيس المعرفي والحوكمة المعمارية" loading="lazy">
+    <div class="pillar-in">
     <div class="pillar-top"><span class="pillar-num">LAYER 01</span><span class="pillar-tag">قبل الإنتاج بيوم عمل</span></div>
     <h3>التأسيس المعرفي والحوكمة</h3>
     <p class="pdesc">تجميد الحقائق المعتمدة وتأمين المسار قبل بدء التصميم، لرفع أي عائق قد يؤخر موعد الإطلاق.</p>
@@ -372,9 +415,12 @@ footer{background:var(--emerald);color:rgba(255,255,255,.76);padding-block:3.6re
      <li>حصر الضوابط القانونية والتنظيمية والخصوصية وتراخيص الإعلان العقاري المعتمدة</li>
     </ul>
     <p class="pillar-foot">المخرج: موجز مؤكد + سجلات حوكمة واعتماد تحكم كامل المشروع.</p>
+    </div>
    </article>
 
    <article class="pillar rv" data-pillar="p2">
+    <img class="pillar-img" src="../assets/lp-v3/wahat-cam-30-1-1200.webp" alt="التمركز وزوايا البيع وهيكلة الرسائل" loading="lazy">
+    <div class="pillar-in">
     <div class="pillar-top"><span class="pillar-num">LAYER 02</span><span class="pillar-tag">زاوية البيع والهوية</span></div>
     <h3>التمركز وزوايا البيع وهيكلة الرسائل</h3>
     <p class="pdesc">صياغة القيمة التنافسية للمشروع بلغة بيعية دقيقة توحّد كل نقطة تواصل مع المشتري والمستثمر.</p>
@@ -385,9 +431,12 @@ footer{background:var(--emerald);color:rgba(255,255,255,.76);padding-block:3.6re
      <li>تطوير <strong>توجيه بصري سريع موحّد</strong> (خطوط، شبكات، معالجة صور وقوالب) يربط الكراسة بالصفحة والإعلان</li>
     </ul>
     <p class="pillar-foot">المخرج: إطار التمركز والرسائل المعتمد + التوجيه الإبداعي الموحّد.</p>
+    </div>
    </article>
 
    <article class="pillar rv" data-pillar="p3">
+    <img class="pillar-img" src="../assets/lp-v3/naseem-int-living-1200.webp" alt="أدوات البيع وصفحة الهبوط وربط CRM" loading="lazy">
+    <div class="pillar-in">
     <div class="pillar-top"><span class="pillar-num">LAYER 03</span><span class="pillar-tag">تمكين المبيعات والاستحواذ</span></div>
     <h3>أدوات البيع وصفحة الهبوط وربط CRM</h3>
     <p class="pdesc">تزويد فريق المبيعات والوسطاء بأدوات احترافية موحّدة، وبوابة رقمية تلتقط وتوجّه كل استفسار مؤهل.</p>
@@ -399,9 +448,12 @@ footer{background:var(--emerald);color:rgba(255,255,255,.76);padding-block:3.6re
      <li><strong>صفحة هبوط رقمية ثنائية اللغة:</strong> نموذج تسجيل مؤهل، موافقات الخصوصية، إشعار تلقائي، تتبع تحويلات وSEO، و<strong>ربط توجيه مباشر لنظام CRM المطور</strong></li>
     </ul>
     <p class="pillar-foot">المخرج: منظومة البيع الرقمية والمطبوعة جاهزة للتشغيل والاختبار.</p>
+    </div>
    </article>
 
    <article class="pillar rv" data-pillar="p4">
+    <img class="pillar-img" src="../assets/lp-v3/naseem-aerial-1200.webp" alt="حزمة الإطلاق والتفعيل المُحكَم" loading="lazy">
+    <div class="pillar-in">
     <div class="pillar-top"><span class="pillar-num">LAYER 04</span><span class="pillar-tag">الإطلاق والتسليم الكامل</span></div>
     <h3>حزمة الإطلاق والتفعيل المُحكَم والتسليم</h3>
     <p class="pdesc">تجهيز الأصول الإعلانية والإعلامية واختبار مسار الاستحواذ بالكامل قبل ضخ ميزانية الإعلانات.</p>
@@ -412,7 +464,47 @@ footer{background:var(--emerald);color:rgba(255,255,255,.76);padding-block:3.6re
      <li><strong>تسليم مؤسسي كامل:</strong> جميع الملفات المصدرية القابلة للتعديل، كود صفحة الهبوط، وتوثيق التتبع بملكية فكرية كاملة للمطور</li>
     </ul>
     <p class="pillar-foot">ملاحظة: ميزانية الإعلانات المدفوعة تُموَّل وتُعتمد مباشرة من المطور خارج قيمة التأسيس.</p>
+    </div>
    </article>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="reels-showcase">
+ <div class="wrap">
+  <div class="sec-head rv">
+   <p class="eyebrow">نماذج حية من مخرجات حزمة الإطلاق</p>
+   <h2>محتوى فيديو عمودي بـ 60 إطار/ثانية… مُصمّم لكل زاوية بيع</h2>
+   <p class="lead">أحد المخرجات الجاذبة ضمن حزمة الإطلاق (الطبقة 04): ريلز احترافية من مواد مشروع «نسيم الحرم — الراجحي» تبرز كل زاوية بيع لشريحة مختلفة من المشترين والمستثمرين.</p>
+   <p class="reels-hint">اضغط على أي ريل للمشاهدة الكاملة بالصوت بجودة 60fps</p>
+   <p class="reels-swipe-cue">اسحب يمينًا ويسارًا لتصفح الريلز الخمسة ← →</p>
+  </div>
+  <div class="reels-grid">
+   <figure class="reel-card reelopen" data-sound="../assets/video/fast-launch/r1-lifestyle-sound.mp4" tabindex="0" role="button" aria-label="شاهد ريل نمط الحياة والعائلة كاملًا بالصوت">
+    <span class="reel-play" aria-hidden="true">▶</span>
+    <video data-vid="../assets/video/fast-launch/r1-lifestyle.mp4" poster="../assets/video/fast-launch/r1-lifestyle-poster.jpg" muted loop playsinline preload="none"></video>
+    <figcaption><b>نمط الحياة والعائلة</b><span>ممشى وحدائق المشروع</span></figcaption>
+   </figure>
+   <figure class="reel-card reelopen" data-sound="../assets/video/fast-launch/r2-furnished-sound.mp4" tabindex="0" role="button" aria-label="شاهد ريل الشقق المفروشة الفاخرة كاملًا بالصوت">
+    <span class="reel-play" aria-hidden="true">▶</span>
+    <video data-vid="../assets/video/fast-launch/r2-furnished.mp4" poster="../assets/video/fast-launch/r2-furnished-poster.jpg" muted loop playsinline preload="none"></video>
+    <figcaption><b>الشقق المفروشة الفاخرة</b><span>تصميم داخلي وتشطيبات</span></figcaption>
+   </figure>
+   <figure class="reel-card reelopen" data-sound="../assets/video/fast-launch/r3-hotels-sound.mp4" tabindex="0" role="button" aria-label="شاهد ريل الأبراج والفنادق كاملًا بالصوت">
+    <span class="reel-play" aria-hidden="true">▶</span>
+    <video data-vid="../assets/video/fast-launch/r3-hotels.mp4" poster="../assets/video/fast-launch/r3-hotels-poster.jpg" muted loop playsinline preload="none"></video>
+    <figcaption><b>الأبراج والفنادق</b><span>زاوية الضيافة والاستثمار</span></figcaption>
+   </figure>
+   <figure class="reel-card reelopen" data-sound="../assets/video/fast-launch/r4-mosque-sound.mp4" tabindex="0" role="button" aria-label="شاهد ريل المسجد والسكينة كاملًا بالصوت">
+    <span class="reel-play" aria-hidden="true">▶</span>
+    <video data-vid="../assets/video/fast-launch/r4-mosque.mp4" poster="../assets/video/fast-launch/r4-mosque-poster.jpg" muted loop playsinline preload="none"></video>
+    <figcaption><b>المسجد والسكينة</b><span>الجوار الروحاني في مكة</span></figcaption>
+   </figure>
+   <figure class="reel-card reelopen" data-sound="../assets/video/fast-launch/r5-3dfilm-sound.mp4" tabindex="0" role="button" aria-label="شاهد ريل الفيلم المعماري 3D كاملًا بالصوت">
+    <span class="reel-play" aria-hidden="true">▶</span>
+    <video data-vid="../assets/video/fast-launch/r5-3dfilm.mp4" poster="../assets/video/fast-launch/r5-3dfilm-poster.jpg" muted loop playsinline preload="none"></video>
+    <figcaption><b>الفيلم المعماري 3D</b><span>مونتاج من الفيلم ثلاثي الأبعاد</span></figcaption>
+   </figure>
   </div>
  </div>
 </section>
@@ -635,6 +727,13 @@ footer{background:var(--emerald);color:rgba(255,255,255,.76);padding-block:3.6re
  <a class="btn btn-outline-light" href="https://wa.me/966502786513?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%86%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D9%81%D9%86%D9%8A%20%D9%88%D9%85%D8%A7%D9%84%D9%8A%20%D9%84%D9%85%D9%86%D8%B8%D9%88%D9%85%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%B9." target="_blank" rel="noopener" data-cta="mbar-whatsapp">واتساب</a>
 </div>
 
+<div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="عرض الريل بالصوت">
+ <div class="vm-in">
+  <button type="button" class="vm-x" id="vmx">إغلاق</button>
+  <video id="vmv" controls playsinline></video>
+ </div>
+</div>
+
 <script src="lp-v2.js" defer></script>
 <script>
 (function(){
@@ -665,7 +764,39 @@ footer{background:var(--emerald);color:rgba(255,255,255,.76);padding-block:3.6re
   });
  });
 
+ /* Lazy-load muted card reels + Full-view sound modal */
+ var vm=document.getElementById('vmodal'),vmv=document.getElementById('vmv'),vmx=document.getElementById('vmx');
+ function openReel(src){
+  if(!vm||!vmv||!src) return;
+  vmv.src=src; vm.hidden=false; document.body.style.overflow='hidden';
+  var p=vmv.play(); if(p&&p.catch) p.catch(function(){});
+ }
+ function closeReel(){
+  if(!vm||!vmv) return;
+  vmv.pause(); vmv.removeAttribute('src'); vmv.load();
+  vm.hidden=true; document.body.style.overflow='';
+ }
+ document.querySelectorAll('.reelopen').forEach(function(el){
+  el.addEventListener('click',function(){openReel(el.dataset.sound)});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openReel(el.dataset.sound)}});
+ });
+ if(vmx) vmx.addEventListener('click',closeReel);
+ if(vm) vm.addEventListener('click',function(e){if(e.target===vm) closeReel()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vm&&!vm.hidden) closeReel()});
+
  if('IntersectionObserver' in window){
+  var vio=new IntersectionObserver(function(es){
+   es.forEach(function(e){
+    if(e.isIntersecting){
+     var v=e.target;
+     if(!v.src && v.dataset.vid){v.src=v.dataset.vid;}
+     var p=v.play(); if(p&&p.catch) p.catch(function(){});
+     vio.unobserve(v);
+    }
+   });
+  },{rootMargin:'120px 0px'});
+  document.querySelectorAll('video[data-vid]').forEach(function(v){vio.observe(v)});
+
   var io=new IntersectionObserver(function(es){
    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
   },{rootMargin:'0px 0px -8% 0px'});
