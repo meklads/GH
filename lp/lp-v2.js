@@ -9,17 +9,41 @@
   var PAGE = document.body.getAttribute('data-page') || 'lp_production';
   var WA = '966502786513';
 
-  /* Ad pixel slots. Left EMPTY on purpose: the owner adds the IDs after approval.
-     When an ID is empty nothing is loaded and no third-party request is made. */
-  window.GH_ADS = window.GH_ADS || { metaPixelId: '', snapPixelId: '', tiktokPixelId: '' };
-  /* PIXEL-SLOT meta:   paste the Meta pixel base code here after the owner provides the ID */
-  /* PIXEL-SLOT snap:   paste the Snap pixel base code here after the owner provides the ID */
-  /* PIXEL-SLOT tiktok: paste the TikTok pixel base code here after the owner provides the ID */
+  /* Ad pixel slots — Meta Pixel 3188605111224081 (3dghouse - Facebook Pixel) active */
+  window.GH_ADS = window.GH_ADS || { metaPixelId: '3188605111224081', snapPixelId: '', tiktokPixelId: '' };
+  if (!window.GH_ADS.metaPixelId) window.GH_ADS.metaPixelId = '3188605111224081';
+  (function () {
+    try {
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+      var pid = window.GH_ADS && window.GH_ADS.metaPixelId;
+      if (!pid) return;
+      if (!window.fbq) {
+        !(function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+          if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+          t = b.createElement(e); t.async = true; t.src = v;
+          s = b.getElementsByTagName(e)[0];
+          if (s && s.parentNode) s.parentNode.insertBefore(t, s);
+          else (b.head || b.documentElement).appendChild(t);
+        })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      }
+      if (!window.__ghMetaInit) {
+        window.__ghMetaInit = true;
+        window.fbq('init', String(pid));
+        window.fbq('track', 'PageView');
+      }
+    } catch (_) {}
+  })();
 
   function track(n, p) {
     try {
       if (window.ghTrack) window.ghTrack(n, p);
       else if (window.gtag) window.gtag('event', n, p);
+      if (typeof window.fbq === 'function') {
+        if (n === 'generate_lead') window.fbq('track', 'Lead', { content_name: (p && p.service) || PAGE });
+        else if (n === 'click_whatsapp') window.fbq('track', 'Contact', { content_name: PAGE });
+      }
     } catch (e) {}
   }
 
