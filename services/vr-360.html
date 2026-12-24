@@ -128,7 +128,7 @@ gtag('config','G-Y67JVE898Z');gtag('config','G-NKM4H1FFBL');
 
 
 /* VisionOS Left Vertical Rail + Half-Width Compact Scene Pill + Silky Wide 60fps Fountain Pan */
-.vr-live-vid{transform:scale(1.18)!important;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vr-live-vid{transform:scale(1.18);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .vr-live-vid.on{animation:vrLiveDriftWide 22s ease-in-out infinite alternate!important}
 @keyframes vrLiveDriftWide{0%{transform:scale(1.18) translate3d(-6.8%,0,0)}50%{transform:scale(1.18) translate3d(6.8%,-0.4%,0)}100%{transform:scale(1.18) translate3d(-6.8%,0.3%,0)}}
 .vr-hud-top{position:static!important;pointer-events:none!important}
@@ -719,9 +719,7 @@ gtag('config','G-Y67JVE898Z');gtag('config','G-NKM4H1FFBL');
         <div class="vr-caption" id="vrCaption" dir="ltr" aria-live="polite"></div>
         <div class="vr-toast" id="vrToast" role="status" aria-live="polite"></div>
         <a class="vr-brand-mark" href="../index-ar.html" target="_blank" rel="noopener" aria-label="مكان شعارك هنا">
-          <img src="../assets/logo-gold.png" alt="Graphics House" width="70" height="24">
-          <div class="vr-brand-cap"><b>مكان شعارك هنا</b></div>
-        </a>
+          <img src="../assets/logo-gold.png" alt="Graphics House" width="70" height="24"></a>
         <!-- Drag Hint -->
         <div class="vr-hint" id="vrHint">اسحب بإصبعك أو الماوس للاستكشاف 360°</div>
 
@@ -1674,7 +1672,7 @@ gtag('config','G-Y67JVE898Z');gtag('config','G-NKM4H1FFBL');
         if(vrWrap) vrWrap.classList.remove("walking");
         try{viewer.lookAt(arrPitch,arrYaw,arrHfov,520);}catch(e){}
         if(LIVE_SCENES[targetId]){setTimeout(function(){startLiveScene(targetId);},560);}
-        else if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.4);}catch(e){}},560);}
+        else if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.6);}catch(e){}},680);}
         if(AUDIO_SCENES[targetId]){setTimeout(function(){playSceneAudio(targetId);},560);}
         isTransitioning=false;
       },240);
@@ -1905,8 +1903,8 @@ gtag('config','G-Y67JVE898Z');gtag('config','G-NKM4H1FFBL');
   btnRotate.addEventListener("click",function(){
     isRotating=!isRotating;
     btnRotate.classList.toggle("on",isRotating);
-    if(isRotating) viewer.startAutoRotate(-1.6);
-    else viewer.stopAutoRotate();
+    if(isRotating){stopLiveScene();try{viewer.startAutoRotate(-1.6);}catch(e){}}
+    else{try{viewer.stopAutoRotate();}catch(e){}}
   });
 
   function stopGuided(){
